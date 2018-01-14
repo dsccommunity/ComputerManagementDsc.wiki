@@ -5,5 +5,5 @@
 - [xComputer](xComputer)
 - [xOfflineDomainJoin](xOfflineDomainJoin)
 - [xPowerPlan](xPowerPlan)
-- [ScheduledTask](ScheduledTask)
+- [xScheduledTask](xScheduledTask)
 - [xVirtualMemory](xVirtualMemory)
