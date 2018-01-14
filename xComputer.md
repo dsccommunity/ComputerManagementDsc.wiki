@@ -1,0 +1,209 @@
+﻿# xComputer
+
+## Parameters
+
+| Parameter | Attribute | DataType | Description | Allowed Values |
+| --- | --- | --- | --- | --- |
+| **Name** | Key | String | The desired computer name. ||
+| **DomainName** | Write | String | The name of the domain to join. ||
+| **JoinOU** | Write | String | The distinguished name of the organizational unit that the computer account will be created in. ||
+| **Credential** | Write | PSCredential | Credential to be used to join a domain. ||
+| **UnjoinCredential** | Write | PSCredential | Credential to be used to leave a domain. ||
+| **WorkGroupName** | Write | String | The name of the workgroup. ||
+| **Description** | Write | String | The value assigned here will be set as the local computer description. ||
+| **CurrentOU** | Read | String | A read-only property that specifies the organizational unit that the computer account is currently in. ||
+
+## Description
+
+The resource allows you to configure a computer by changing its name and
+description and modifying its Active Directory domain or workgroup membership.
+
+## Examples
+
+### Example 1
+
+This configuration will set the computer name to 'Server01'
+and make it part of 'ContosoWorkgroup' Workgroup.
+
+````powershell
+Configuration Example
+{
+    param
+    (
+        [Parameter()]
+        [System.String[]]
+        $NodeName = 'localhost'
+    )
+
+    Import-DscResource -Module xComputerManagement
+
+    Node $NodeName
+    {
+        xComputer NewNameAndWorkgroup
+        {
+            Name          = 'Server01'
+            WorkGroupName = 'ContosoWorkgroup'
+        }
+    }
+}
+````
+
+### Example 2
+
+This configuration sets the machine name to 'Server01' and
+joins the 'Contoso' domain.
+Note: this requires an AD credential to join the domain.
+
+````powershell
+Configuration Example
+{
+    param
+    (
+        [Parameter()]
+        [System.String[]]
+        $NodeName = 'localhost',
+
+        [Parameter(Mandatory = $true)]
+        [ValidateNotNullorEmpty()]
+        [System.Management.Automation.PSCredential]
+        $Credential
+    )
+
+    Import-DscResource -Module xComputerManagement
+
+    Node $NodeName
+    {
+        xComputer JoinDomain
+        {
+            Name       = 'Server01'
+            DomainName = 'Contoso'
+            Credential = $Credential # Credential to join to domain
+        }
+    }
+}
+````
+
+### Example 3
+
+This example will change the machines name 'Server01' while remaining
+joined to the current domain.
+Note: this requires a credential for renaming the machine on the
+domain.
+
+````powershell
+Configuration Example
+{
+    param
+    (
+        [Parameter()]
+        [System.String[]]
+        $NodeName = 'localhost',
+
+        [Parameter(Mandatory = $true)]
+        [ValidateNotNullorEmpty()]
+        [System.Management.Automation.PSCredential]
+        $Credential
+    )
+
+    Import-DscResource -Module xComputerManagement
+
+    Node $NodeName
+    {
+        xComputer NewName
+        {
+            Name       = 'Server01'
+            Credential = $Credential # Domain credential
+        }
+    }
+}
+````
+
+### Example 4
+
+This example will set the machine name to 'Server01' while remaining
+in the workgroup.
+
+````powershell
+Configuration Example
+{
+    param
+    (
+        [Parameter()]
+        [System.String[]]
+        $NodeName = 'localhost'
+    )
+
+    Import-DscResource -Module xComputerManagement
+
+    Node $NodeName
+    {
+        xComputer NewName
+        {
+            Name = 'Server01'
+        }
+    }
+}
+````
+
+### Example 5
+
+This example switches the computer 'Server01' from a domain and joins it
+to the 'ContosoWorkgroup' Workgroup.
+Note: this requires a credential.
+
+````powershell
+Configuration Example
+{
+    param
+    (
+        [Parameter()]
+        [System.String[]]
+        $NodeName = 'localhost',
+
+        [Parameter(Mandatory = $true)]
+        [ValidateNotNullorEmpty()]
+        [System.Management.Automation.PSCredential]
+        $Credential
+    )
+
+    Import-DscResource -Module xComputerManagement
+
+    Node $NodeName
+    {
+        xComputer JoinWorkgroup
+        {
+            Name          = 'Server01'
+            WorkGroupName = 'ContosoWorkgroup'
+            Credential    = $Credential # Credential to unjoin from domain
+        }
+    }
+}
+````
+
+### Example 6
+
+This example will set the computer description
+
+````powershell
+Configuration Example
+{
+    param
+    (
+        [Parameter()]
+        [System.String[]]
+        $NodeName = 'localhost'
+    )
+
+    Import-DscResource -Module xComputerManagement
+
+    Node $NodeName
+    {
+        xComputer NewDescription
+        {
+            Name = 'localhost'
+            Description = 'This is my computer.'
+        }
+    }
+}
+````
+

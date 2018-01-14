@@ -1,0 +1,486 @@
+﻿# xScheduledTask
+
+## Parameters
+
+| Parameter | Attribute | DataType | Description | Allowed Values |
+| --- | --- | --- | --- | --- |
+| **TaskName** | Key | string | The name of the task ||
+| **TaskPath** | Write | string | The path to the task - defaults to the root directory ||
+| **Description** | Write | string | The task description ||
+| **ActionExecutable** | Write | string | The path to the .exe for this task ||
+| **ActionArguments** | Write | string | The arguments to pass the executable ||
+| **ActionWorkingPath** | Write | string | The working path to specify for the executable ||
+| **ScheduleType** | Write | string | When should the task be executed |Once,  Daily,  Weekly,  AtStartup,  AtLogOn|
+| **RepeatInterval** | Write | String | How many units (minutes, hours, days) between each run of this task? ||
+| **StartTime** | Write | DateTime | The time of day this task should start at - defaults to 12:00 AM. Not valid for AtLogon and AtStartup tasks ||
+| **Ensure** | Write | string | Present if the task should exist, Absent if it should be removed |Present, Absent|
+| **Enable** | Write | boolean | True if the task should be enabled, false if it should be disabled ||
+| **ExecuteAsCredential** | Write | PSCredential | The credential this task should execute as. If not specified defaults to running as the local system account ||
+| **DaysInterval** | Write | Uint32 | Specifies the interval between the days in the schedule. An interval of 1 produces a daily schedule. An interval of 2 produces an every-other day schedule. ||
+| **RandomDelay** | Write | String | Specifies a random amount of time to delay the start time of the trigger. The delay time is a random time between the time the task triggers and the time that you specify in this setting. ||
+| **RepetitionDuration** | Write | String | Specifies how long the repetition pattern repeats after the task starts. May be set to `Indefinitely` to specify an indefinite duration. ||
+| **DaysOfWeek** | Write | String[] | Specifies an array of the days of the week on which Task Scheduler runs the task. ||
+| **WeeksInterval** | Write | Uint32 | Specifies the interval between the weeks in the schedule. An interval of 1 produces a weekly schedule. An interval of 2 produces an every-other week schedule. ||
+| **User** | Write | String | Specifies the identifier of the user for a trigger that starts a task when a user logs on. ||
+| **DisallowDemandStart** | Write | Boolean | Indicates whether the task is prohibited to run on demand or not. Defaults to $false ||
+| **DisallowHardTerminate** | Write | Boolean | Indicates whether the task is prohibited to be terminated or not. Defaults to $false ||
+| **Compatibility** | Write | String | The task compatibility level. Defaults to Vista. |AT, V1, Vista, Win7, Win8|
+| **AllowStartIfOnBatteries** | Write | Boolean | Indicates whether the task should start if the machine is on batteries or not. Defaults to $false ||
+| **Hidden** | Write | Boolean | Indicates that the task is hidden in the Task Scheduler UI. ||
+| **RunOnlyIfIdle** | Write | Boolean | Indicates that Task Scheduler runs the task only when the computer is idle. ||
+| **IdleWaitTimeout** | Write | String | Specifies the amount of time that Task Scheduler waits for an idle condition to occur. ||
+| **NetworkName** | Write | String | Specifies the name of a network profile that Task Scheduler uses to determine if the task can run. The Task Scheduler UI uses this setting for display purposes. Specify a network name if you specify the RunOnlyIfNetworkAvailable parameter. ||
+| **DisallowStartOnRemoteAppSession** | Write | Boolean | Indicates that the task does not start if the task is triggered to run in a Remote Applications Integrated Locally (RAIL) session. ||
+| **StartWhenAvailable** | Write | Boolean | Indicates that Task Scheduler can start the task at any time after its scheduled time has passed. ||
+| **DontStopIfGoingOnBatteries** | Write | Boolean | Indicates that the task does not stop if the computer switches to battery power. ||
+| **WakeToRun** | Write | Boolean | Indicates that Task Scheduler wakes the computer before it runs the task. ||
+| **IdleDuration** | Write | String | Specifies the amount of time that the computer must be in an idle state before Task Scheduler runs the task. ||
+| **RestartOnIdle** | Write | Boolean | Indicates that Task Scheduler restarts the task when the computer cycles into an idle condition more than once. ||
+| **DontStopOnIdleEnd** | Write | Boolean | Indicates that Task Scheduler does not terminate the task if the idle condition ends before the task is completed. ||
+| **ExecutionTimeLimit** | Write | String | Specifies the amount of time that Task Scheduler is allowed to complete the task. ||
+| **MultipleInstances** | Write | String | Specifies the policy that defines how Task Scheduler handles multiple instances of the task. |IgnoreNew, Parallel, Queue|
+| **Priority** | Write | Uint32 | Specifies the priority level of the task. Priority must be an integer from 0 (highest priority) to 10 (lowest priority). The default value is 7. Priority levels 7 and 8 are used for background tasks. Priority levels 4, 5, and 6 are used for interactive tasks. ||
+| **RestartCount** | Write | Uint32 | Specifies the number of times that Task Scheduler attempts to restart the task. ||
+| **RestartInterval** | Write | String | Specifies the amount of time that Task Scheduler attempts to restart the task. ||
+| **RunOnlyIfNetworkAvailable** | Write | Boolean | Indicates that Task Scheduler runs the task only when a network is available. Task Scheduler uses the NetworkID parameter and NetworkName parameter that you specify in this cmdlet to determine if the network is available. ||
+| **RunLevel** | Write | String | Specifies the level of user rights that Task Scheduler uses to run the tasks that are associated with the principal. Defaults to 'Limited'. |Limited, Highest|
+| **LogonType** | Write | String | Specifies the security logon method that Task Scheduler uses to run the tasks that are associated with the principal. |Group, Interactive, InteractiveOrPassword, None, Password, S4U, ServiceAccount|
+
+## Description
+
+The resource is used to define basic run once or recurring scheduled tasks
+on the local computer. It can also be used to delete or disable built-in
+scheduled tasks.
+
+## Examples
+
+### Example 1
+
+This example creates a scheduled task called 'Test task Once' in the folder
+task folder 'MyTasks' that starts a new powershell process once at 00:00 repeating
+every 15 minutes for 8 hours. The task is delayed by a random amount up to 1 hour
+each time. The task will run even if the previous task is still running and it
+will prevent hard termintaing of the previously running task instance. The task
+execution will have no time limit.
+
+````powershell
+Configuration Example
+{
+    param
+    (
+        [Parameter()]
+        [System.String[]]
+        $NodeName = 'localhost'
+    )
+
+    Import-DscResource -ModuleName xComputerManagement
+
+    Node $NodeName
+    {
+        xScheduledTask xScheduledTaskOnceAdd
+        {
+            TaskName              = 'Test task Once'
+            TaskPath              = '\MyTasks'
+            ActionExecutable      = 'C:\windows\system32\WindowsPowerShell\v1.0\powershell.exe'
+            ScheduleType          = 'Once'
+            RepeatInterval        = '00:15:00'
+            RepetitionDuration    = '08:00:00'
+            ExecutionTimeLimit    = '00:00:00'
+            ActionWorkingPath     = (Get-Location).Path
+            Enable                = $true
+            RandomDelay           = '01:00:00'
+            DisallowHardTerminate = $true
+            RunOnlyIfIdle         = $false
+            Priority              = 9
+        }
+    }
+}
+````
+
+### Example 2
+
+This example creates a scheduled task called 'Test task interactive' in the folder
+task folder 'MyTasks' that starts a new powershell process once. The task will
+execute using the credential passed into the $Credential parameter, but only when
+the user contained in the $Credential is logged on.
+
+````powershell
+Configuration Example
+{
+    param
+    (
+        [Parameter()]
+        [System.String[]]
+        $NodeName = 'localhost',
+
+        [Parameter(Mandatory = $true)]
+        [ValidateNotNullorEmpty()]
+        [System.Management.Automation.PSCredential]
+        $Credential
+    )
+
+    Import-DscResource -ModuleName xComputerManagement
+
+    Node $NodeName
+    {
+        xScheduledTask MaintenanceScriptExample
+        {
+            TaskName            = 'Test task Interactive'
+            TaskPath            = '\MyTasks'
+            ActionExecutable    = 'C:\windows\system32\WindowsPowerShell\v1.0\powershell.exe'
+            ScheduleType        = 'Once'
+            ActionWorkingPath   = (Get-Location).Path
+            Enable              = $true
+            ExecuteAsCredential = $Credential
+            LogonType           = 'Interactive'
+        }
+    }
+}
+````
+
+### Example 3
+
+This example disables the built-in scheduled task called
+'CreateExplorerShellUnelevatedTask'.
+
+````powershell
+Configuration Example
+{
+    param
+    (
+        [Parameter()]
+        [System.String[]]
+        $NodeName = 'localhost'
+    )
+
+    Import-DscResource -ModuleName xComputerManagement
+
+    Node $NodeName
+    {
+        xScheduledTask DisableCreateExplorerShellUnelevatedTask
+        {
+            TaskName            = 'CreateExplorerShellUnelevatedTask'
+            TaskPath            = '\'
+            Enable              = $false
+        }
+    }
+}
+````
+
+### Example 4
+
+This example deletes the built-in scheduled task called
+'CreateExplorerShellUnelevatedTask'.
+
+````powershell
+Configuration Example
+{
+    param
+    (
+        [Parameter()]
+        [System.String[]]
+        $NodeName = 'localhost'
+    )
+
+    Import-DscResource -ModuleName xComputerManagement
+
+    Node $NodeName
+    {
+        xScheduledTask DeleteCreateExplorerShellUnelevatedTask
+        {
+            TaskName            = 'CreateExplorerShellUnelevatedTask'
+            TaskPath            = '\'
+            Ensure              = 'Absent'
+        }
+    }
+}
+````
+
+### Example 5
+
+This example creates a scheduled task called 'Test task Daily' in the folder
+task folder 'MyTasks' that starts a new powershell process every day at 00:00 repeating
+every 15 minutes for 8 hours. If the task fails it will be restarted after 5 minutes
+and it will be restarted a maximum of two times. It will only run if the network
+is connected and will wake the machine up to execute the task.
+
+````powershell
+Configuration Example
+{
+    param
+    (
+        [Parameter()]
+        [System.String[]]
+        $NodeName = 'localhost'
+    )
+
+    Import-DscResource -ModuleName xComputerManagement
+
+    Node $NodeName
+    {
+        xScheduledTask xScheduledTaskDailyAdd
+        {
+            TaskName                  = 'Test task Daily'
+            TaskPath                  = '\MyTasks'
+            ActionExecutable          = 'C:\windows\system32\WindowsPowerShell\v1.0\powershell.exe'
+            ScheduleType              = 'Daily'
+            DaysInterval              = 1
+            RepeatInterval            = '00:15:00'
+            RepetitionDuration        = '08:00:00'
+            RestartCount              = 2
+            RestartInterval           = '00:05:00'
+            RunOnlyIfNetworkAvailable = $true
+            WakeToRun                 = $true
+        }
+    }
+}
+````
+
+### Example 6
+
+This example creates a scheduled task called 'Test task Daily Indefinitely' in the folder
+task folder 'MyTasks' that starts a new powershell process every day at 00:00 repeating
+every 15 minutes indefinitely.
+
+````powershell
+Configuration Example
+{
+    param
+    (
+        [Parameter()]
+        [System.String[]]
+        $NodeName = 'localhost'
+    )
+
+    Import-DscResource -ModuleName xComputerManagement
+
+    Node $NodeName
+    {
+        xScheduledTask xScheduledTaskDailyIndefinitelyAdd
+        {
+            TaskName           = 'Test task Daily Indefinitely'
+            TaskPath           = '\MyTasks'
+            ActionExecutable   = 'C:\windows\system32\WindowsPowerShell\v1.0\powershell.exe'
+            ScheduleType       = 'Daily'
+            DaysInterval       = 1
+            RepeatInterval     = '00:15:00'
+            RepetitionDuration = 'Indefinitely'
+        }
+    }
+}
+````
+
+### Example 7
+
+This example creates a scheduled task called 'Test task Weekly' in the folder
+task folder 'MyTasks' that starts a new powershell process every week on
+Monday, Wednesday and Saturday at 00:00 repeating every 15 minutes for 8 hours.
+The task will be hidden and will be allowed to start if the machine is running
+on batteries. The task will be compatible with Windows 8.
+
+````powershell
+Configuration Example
+{
+    param
+    (
+        [Parameter()]
+        [System.String[]]
+        $NodeName = 'localhost'
+    )
+
+    Import-DscResource -ModuleName xComputerManagement
+
+    Node $NodeName
+    {
+        xScheduledTask xScheduledTaskWeeklyAdd
+        {
+            TaskName                = 'Test task Weekly'
+            TaskPath                = '\MyTasks'
+            ActionExecutable        = 'C:\windows\system32\WindowsPowerShell\v1.0\powershell.exe'
+            ScheduleType            = 'Weekly'
+            WeeksInterval           = 1
+            DaysOfWeek              = 'Monday', 'Wednesday', 'Saturday'
+            RepeatInterval          = '00:15:00'
+            RepetitionDuration      = '08:00:00'
+            AllowStartIfOnBatteries = $true
+            Compatibility           = 'Win8'
+            Hidden                  = $true
+        }
+    }
+}
+````
+
+### Example 8
+
+This example creates a scheduled task called 'Test task Logon' in the folder
+task folder 'MyTasks' that starts a new powershell process when the machine
+is logged on repeating every 15 minutes for 8 hours.
+
+````powershell
+Configuration Example
+{
+    param
+    (
+        [Parameter()]
+        [System.String[]]
+        $NodeName = 'localhost'
+    )
+
+    Import-DscResource -ModuleName xComputerManagement
+
+    Node $NodeName
+    {
+        xScheduledTask xScheduledTaskLogonAdd
+        {
+            TaskName           = 'Test task Logon'
+            TaskPath           = '\MyTasks'
+            ActionExecutable   = 'C:\windows\system32\WindowsPowerShell\v1.0\powershell.exe'
+            ScheduleType       = 'AtLogOn'
+            RepeatInterval     = '00:15:00'
+            RepetitionDuration = '08:00:00'
+        }
+    }
+}
+````
+
+### Example 9
+
+This example creates a scheduled task called 'Test task Startup' in the folder
+task folder 'MyTasks' that starts a new powershell process when the machine
+is started up repeating every 15 minutes for 8 hours.
+
+
+````powershell
+Configuration Example
+{
+    param
+    (
+        [Parameter()]
+        [System.String[]]
+        $NodeName = 'localhost'
+    )
+
+    Import-DscResource -ModuleName xComputerManagement
+
+    Node $NodeName
+    {
+        xScheduledTask xScheduledTaskStartupAdd
+        {
+            TaskName           = 'Test task Startup'
+            TaskPath           = '\MyTasks'
+            ActionExecutable   = 'C:\windows\system32\WindowsPowerShell\v1.0\powershell.exe'
+            ScheduleType       = 'AtStartup'
+            RepeatInterval     = '00:15:00'
+            RepetitionDuration = '08:00:00'
+        }
+    }
+}
+````
+
+### Example 10
+
+This example will create a scheduled task that will call PowerShell.exe every 15
+minutes for 4 days to run a script saved locally. The task will start immediately.
+The script will be called as the local system account.
+
+````powershell
+Configuration Example
+{
+    param
+    (
+        [Parameter()]
+        [System.String[]]
+        $NodeName = 'localhost'
+    )
+
+    Import-DscResource -ModuleName xComputerManagement
+
+    Node $NodeName
+    {
+        xScheduledTask MaintenanceScriptExample
+        {
+          TaskName           = "Custom maintenance tasks"
+          ActionExecutable   = "C:\windows\system32\WindowsPowerShell\v1.0\powershell.exe"
+          ActionArguments    = "-File `"C:\scripts\my custom script.ps1`""
+          ScheduleType       = 'Once'
+          RepeatInterval     = '00:15:00'
+          RepetitionDuration = '4.00:00:00'
+        }
+    }
+}
+````
+
+### Example 11
+
+This example will create a scheduled task that will call PowerShell.exe every 15
+minutes indefinitely to run a script saved locally. The task will start immediately.
+The script will be called as the local system account.
+
+````powershell
+Configuration Example
+{
+    param
+    (
+        [Parameter()]
+        [System.String[]]
+        $NodeName = 'localhost'
+    )
+
+    Import-DscResource -ModuleName xComputerManagement
+
+    Node $NodeName
+    {
+        xScheduledTask MaintenanceScriptExample
+        {
+          TaskName           = "Custom maintenance tasks"
+          ActionExecutable   = "C:\windows\system32\WindowsPowerShell\v1.0\powershell.exe"
+          ActionArguments    = "-File `"C:\scripts\my custom script.ps1`""
+          ScheduleType       = 'Once'
+          RepeatInterval     = '00:15:00'
+          RepetitionDuration = 'Indefinitely'
+        }
+    }
+}
+````
+
+### Example 12
+
+This example creates a scheduled task called 'Test task Run As Highest Privilege'
+in the folder task folder 'MyTasks' that starts a new powershell process once.
+The task will run as the credential passed into the $Credential parameter, running
+with the highest privileges.
+
+````powershell
+Configuration Example
+{
+    param
+    (
+        [Parameter()]
+        [System.String[]]
+        $NodeName = 'localhost',
+
+        [Parameter(Mandatory = $true)]
+        [ValidateNotNullorEmpty()]
+        [System.Management.Automation.PSCredential]
+        $Credential
+    )
+
+    Import-DscResource -ModuleName xComputerManagement
+
+    Node $NodeName
+    {
+        xScheduledTask MaintenanceScriptExample
+        {
+            TaskName            = 'Test task Run As Highest Privilege'
+            TaskPath            = '\MyTasks'
+            ActionExecutable    = 'C:\windows\system32\WindowsPowerShell\v1.0\powershell.exe'
+            ScheduleType        = 'Once'
+            ActionWorkingPath   = (Get-Location).Path
+            Enable              = $true
+            ExecuteAsCredential = $Credential
+            RunLevel            = 'Highest'
+        }
+    }
+}
+````
+
