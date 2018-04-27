@@ -1,4 +1,4 @@
-﻿# xScheduledTask
+﻿# ScheduledTask
 
 ## Parameters
 
@@ -73,11 +73,11 @@ Configuration Example
         $NodeName = 'localhost'
     )
 
-    Import-DscResource -ModuleName xComputerManagement
+    Import-DscResource -ModuleName ComputerManagementDsc
 
     Node $NodeName
     {
-        xScheduledTask xScheduledTaskOnceAdd
+        ScheduledTask ScheduledTaskOnceAdd
         {
             TaskName              = 'Test task Once'
             TaskPath              = '\MyTasks'
@@ -119,11 +119,11 @@ Configuration Example
         $Credential
     )
 
-    Import-DscResource -ModuleName xComputerManagement
+    Import-DscResource -ModuleName ComputerManagementDsc
 
     Node $NodeName
     {
-        xScheduledTask MaintenanceScriptExample
+        ScheduledTask MaintenanceScriptExample
         {
             TaskName            = 'Test task Interactive'
             TaskPath            = '\MyTasks'
@@ -153,11 +153,11 @@ Configuration Example
         $NodeName = 'localhost'
     )
 
-    Import-DscResource -ModuleName xComputerManagement
+    Import-DscResource -ModuleName ComputerManagementDsc
 
     Node $NodeName
     {
-        xScheduledTask DisableCreateExplorerShellUnelevatedTask
+        ScheduledTask DisableCreateExplorerShellUnelevatedTask
         {
             TaskName            = 'CreateExplorerShellUnelevatedTask'
             TaskPath            = '\'
@@ -182,11 +182,11 @@ Configuration Example
         $NodeName = 'localhost'
     )
 
-    Import-DscResource -ModuleName xComputerManagement
+    Import-DscResource -ModuleName ComputerManagementDsc
 
     Node $NodeName
     {
-        xScheduledTask DeleteCreateExplorerShellUnelevatedTask
+        ScheduledTask DeleteCreateExplorerShellUnelevatedTask
         {
             TaskName            = 'CreateExplorerShellUnelevatedTask'
             TaskPath            = '\'
@@ -214,11 +214,11 @@ Configuration Example
         $NodeName = 'localhost'
     )
 
-    Import-DscResource -ModuleName xComputerManagement
+    Import-DscResource -ModuleName ComputerManagementDsc
 
     Node $NodeName
     {
-        xScheduledTask xScheduledTaskDailyAdd
+        ScheduledTask ScheduledTaskDailyAdd
         {
             TaskName                  = 'Test task Daily'
             TaskPath                  = '\MyTasks'
@@ -252,11 +252,11 @@ Configuration Example
         $NodeName = 'localhost'
     )
 
-    Import-DscResource -ModuleName xComputerManagement
+    Import-DscResource -ModuleName ComputerManagementDsc
 
     Node $NodeName
     {
-        xScheduledTask xScheduledTaskDailyIndefinitelyAdd
+        ScheduledTask ScheduledTaskDailyIndefinitelyAdd
         {
             TaskName           = 'Test task Daily Indefinitely'
             TaskPath           = '\MyTasks'
@@ -288,11 +288,11 @@ Configuration Example
         $NodeName = 'localhost'
     )
 
-    Import-DscResource -ModuleName xComputerManagement
+    Import-DscResource -ModuleName ComputerManagementDsc
 
     Node $NodeName
     {
-        xScheduledTask xScheduledTaskWeeklyAdd
+        ScheduledTask ScheduledTaskWeeklyAdd
         {
             TaskName                = 'Test task Weekly'
             TaskPath                = '\MyTasks'
@@ -326,11 +326,11 @@ Configuration Example
         $NodeName = 'localhost'
     )
 
-    Import-DscResource -ModuleName xComputerManagement
+    Import-DscResource -ModuleName ComputerManagementDsc
 
     Node $NodeName
     {
-        xScheduledTask xScheduledTaskLogonAdd
+        ScheduledTask ScheduledTaskLogonAdd
         {
             TaskName           = 'Test task Logon'
             TaskPath           = '\MyTasks'
@@ -360,11 +360,11 @@ Configuration Example
         $NodeName = 'localhost'
     )
 
-    Import-DscResource -ModuleName xComputerManagement
+    Import-DscResource -ModuleName ComputerManagementDsc
 
     Node $NodeName
     {
-        xScheduledTask xScheduledTaskStartupAdd
+        ScheduledTask ScheduledTaskStartupAdd
         {
             TaskName           = 'Test task Startup'
             TaskPath           = '\MyTasks'
@@ -393,11 +393,11 @@ Configuration Example
         $NodeName = 'localhost'
     )
 
-    Import-DscResource -ModuleName xComputerManagement
+    Import-DscResource -ModuleName ComputerManagementDsc
 
     Node $NodeName
     {
-        xScheduledTask MaintenanceScriptExample
+        ScheduledTask MaintenanceScriptExample
         {
           TaskName           = "Custom maintenance tasks"
           ActionExecutable   = "C:\windows\system32\WindowsPowerShell\v1.0\powershell.exe"
@@ -426,11 +426,11 @@ Configuration Example
         $NodeName = 'localhost'
     )
 
-    Import-DscResource -ModuleName xComputerManagement
+    Import-DscResource -ModuleName ComputerManagementDsc
 
     Node $NodeName
     {
-        xScheduledTask MaintenanceScriptExample
+        ScheduledTask MaintenanceScriptExample
         {
           TaskName           = "Custom maintenance tasks"
           ActionExecutable   = "C:\windows\system32\WindowsPowerShell\v1.0\powershell.exe"
@@ -465,11 +465,11 @@ Configuration Example
         $Credential
     )
 
-    Import-DscResource -ModuleName xComputerManagement
+    Import-DscResource -ModuleName ComputerManagementDsc
 
     Node $NodeName
     {
-        xScheduledTask MaintenanceScriptExample
+        ScheduledTask MaintenanceScriptExample
         {
             TaskName            = 'Test task Run As Highest Privilege'
             TaskPath            = '\MyTasks'

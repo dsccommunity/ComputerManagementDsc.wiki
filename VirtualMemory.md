@@ -1,4 +1,4 @@
-﻿# xVirtualMemory
+﻿# VirtualMemory
 
 ## Parameters
 
@@ -31,11 +31,11 @@ Configuration Example
         $NodeName = 'localhost'
     )
 
-    Import-DSCResource -ModuleName xComputerManagement
+    Import-DSCResource -ModuleName ComputerManagementDsc
 
     Node $NodeName
     {
-        xVirtualMemory pagingSettings
+        VirtualMemory PagingSettings
         {
             Type        = 'CustomSize'
             Drive       = 'C'

@@ -1,4 +1,4 @@
-﻿# xComputer
+﻿# Computer
 
 ## Parameters
 
@@ -35,11 +35,11 @@ Configuration Example
         $NodeName = 'localhost'
     )
 
-    Import-DscResource -Module xComputerManagement
+    Import-DscResource -Module ComputerManagementDsc
 
     Node $NodeName
     {
-        xComputer NewNameAndWorkgroup
+        Computer NewNameAndWorkgroup
         {
             Name          = 'Server01'
             WorkGroupName = 'ContosoWorkgroup'
@@ -69,11 +69,11 @@ Configuration Example
         $Credential
     )
 
-    Import-DscResource -Module xComputerManagement
+    Import-DscResource -Module ComputerManagementDsc
 
     Node $NodeName
     {
-        xComputer JoinDomain
+        Computer JoinDomain
         {
             Name       = 'Server01'
             DomainName = 'Contoso'
@@ -105,11 +105,11 @@ Configuration Example
         $Credential
     )
 
-    Import-DscResource -Module xComputerManagement
+    Import-DscResource -Module ComputerManagementDsc
 
     Node $NodeName
     {
-        xComputer NewName
+        Computer NewName
         {
             Name       = 'Server01'
             Credential = $Credential # Domain credential
@@ -133,11 +133,11 @@ Configuration Example
         $NodeName = 'localhost'
     )
 
-    Import-DscResource -Module xComputerManagement
+    Import-DscResource -Module ComputerManagementDsc
 
     Node $NodeName
     {
-        xComputer NewName
+        Computer NewName
         {
             Name = 'Server01'
         }
@@ -166,11 +166,11 @@ Configuration Example
         $Credential
     )
 
-    Import-DscResource -Module xComputerManagement
+    Import-DscResource -Module ComputerManagementDsc
 
     Node $NodeName
     {
-        xComputer JoinWorkgroup
+        Computer JoinWorkgroup
         {
             Name          = 'Server01'
             WorkGroupName = 'ContosoWorkgroup'
@@ -194,11 +194,11 @@ Configuration Example
         $NodeName = 'localhost'
     )
 
-    Import-DscResource -Module xComputerManagement
+    Import-DscResource -Module ComputerManagementDsc
 
     Node $NodeName
     {
-        xComputer NewDescription
+        Computer NewDescription
         {
             Name = 'localhost'
             Description = 'This is my computer.'

@@ -1,4 +1,4 @@
-﻿# xOfflineDomainJoin
+﻿# OfflineDomainJoin
 
 ## Parameters
 
@@ -30,11 +30,11 @@ Configuration Example
         $NodeName = 'localhost'
     )
 
-    Import-DscResource -ModuleName xComputerManagement
+    Import-DscResource -ModuleName ComputerManagementDsc
 
     Node $NodeName
     {
-        xOfflineDomainJoin ODJ
+        OfflineDomainJoin ODJ
         {
           IsSingleInstance = 'Yes'
           RequestFile      = 'C:\ODJ\ODJBlob.txt'

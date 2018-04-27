@@ -1,4 +1,4 @@
-﻿# xPowerPlan
+﻿# PowerPlan
 
 ## Parameters
 
@@ -27,11 +27,11 @@ Configuration Example
         $NodeName = 'localhost'
     )
 
-    Import-DscResource -ModuleName xComputerManagement
+    Import-DscResource -ModuleName ComputerManagementDsc
 
     Node $NodeName
     {
-        xPowerPlan SetPlanHighPerformance
+        PowerPlan SetPlanHighPerformance
         {
           IsSingleInstance = 'Yes'
           Name             = 'High performance'

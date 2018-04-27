@@ -1,9 +1,9 @@
-# xComputerManagement Module
+# ComputerManagementDsc Module
 
 - [Home](Home)
 - [Setting up Gulp for tests](Running-Gulp-based-tests)
-- [xComputer](xComputer)
-- [xOfflineDomainJoin](xOfflineDomainJoin)
-- [xPowerPlan](xPowerPlan)
-- [xScheduledTask](xScheduledTask)
-- [xVirtualMemory](xVirtualMemory)
+- [Computer](Computer)
+- [OfflineDomainJoin](OfflineDomainJoin)
+- [PowerPlan](PowerPlan)
+- [ScheduledTask](ScheduledTask)
+- [VirtualMemory](VirtualMemory)
