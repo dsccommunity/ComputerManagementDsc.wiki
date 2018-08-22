@@ -3,3 +3,5 @@ The resource will use the Get-TimeZone cmdlet to get the current time zone. If G
 
 TimeZone: Specifies the time zone. To discover all valid time zones for this property, use this PowerShell command: [System.TimeZoneInfo]::GetSystemTimeZones().Id.
 IsSingleInstance: Specifies if the resource is a single instance, the value must be 'Yes'.
+
+List of time zone values [here.](https://support.microsoft.com/en-gb/help/973627/microsoft-time-zone-index-values)
