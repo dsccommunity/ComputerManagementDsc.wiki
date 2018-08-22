@@ -6,4 +6,5 @@
 - [OfflineDomainJoin](OfflineDomainJoin)
 - [PowerPlan](PowerPlan)
 - [ScheduledTask](ScheduledTask)
+- [TimeZone](TimeZone)
 - [VirtualMemory](VirtualMemory)
