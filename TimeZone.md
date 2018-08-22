@@ -5,7 +5,7 @@
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **TimeZone** | Key | String | The desired time zone. ||
-| **IsSingleInstance** | Write | String | Specifies if the resource is a single instance, the value must be 'Yes'. ||
+| **IsSingleInstance** | Write | String | Specifies if the resource is a single instance |Yes|
 
 ## Description
 
