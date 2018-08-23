@@ -17,7 +17,7 @@ The resource allows specifying a power plan to activate.
 
 This examples sets the active power plan to the 'High performance' plan.
 
-````powershell
+```powershell
 Configuration Example
 {
     param
@@ -38,5 +38,5 @@ Configuration Example
         }
     }
 }
-````
+```
 

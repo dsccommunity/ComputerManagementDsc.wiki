@@ -11,6 +11,7 @@
 | **UnjoinCredential** | Write | PSCredential | Credential to be used to leave a domain. ||
 | **WorkGroupName** | Write | String | The name of the workgroup. ||
 | **Description** | Write | String | The value assigned here will be set as the local computer description. ||
+| **Server** | Write | String | The Active Directory Domain Controller to use to join the domain ||
 | **CurrentOU** | Read | String | A read-only property that specifies the organizational unit that the computer account is currently in. ||
 
 ## Description
@@ -25,7 +26,7 @@ description and modifying its Active Directory domain or workgroup membership.
 This configuration will set the computer name to 'Server01'
 and make it part of 'ContosoWorkgroup' Workgroup.
 
-````powershell
+```powershell
 Configuration Example
 {
     param
@@ -46,7 +47,7 @@ Configuration Example
         }
     }
 }
-````
+```
 
 ### Example 2
 
@@ -54,7 +55,7 @@ This configuration sets the machine name to 'Server01' and
 joins the 'Contoso' domain.
 Note: this requires an AD credential to join the domain.
 
-````powershell
+```powershell
 Configuration Example
 {
     param
@@ -81,7 +82,7 @@ Configuration Example
         }
     }
 }
-````
+```
 
 ### Example 3
 
@@ -90,7 +91,7 @@ joined to the current domain.
 Note: this requires a credential for renaming the machine on the
 domain.
 
-````powershell
+```powershell
 Configuration Example
 {
     param
@@ -116,14 +117,14 @@ Configuration Example
         }
     }
 }
-````
+```
 
 ### Example 4
 
 This example will set the machine name to 'Server01' while remaining
 in the workgroup.
 
-````powershell
+```powershell
 Configuration Example
 {
     param
@@ -143,7 +144,7 @@ Configuration Example
         }
     }
 }
-````
+```
 
 ### Example 5
 
@@ -151,7 +152,7 @@ This example switches the computer 'Server01' from a domain and joins it
 to the 'ContosoWorkgroup' Workgroup.
 Note: this requires a credential.
 
-````powershell
+```powershell
 Configuration Example
 {
     param
@@ -178,13 +179,13 @@ Configuration Example
         }
     }
 }
-````
+```
 
 ### Example 6
 
 This example will set the computer description
 
-````powershell
+```powershell
 Configuration Example
 {
     param
@@ -205,5 +206,41 @@ Configuration Example
         }
     }
 }
-````
+```
+
+### Example 7
+
+This configuration sets the machine name to 'Server01' and
+joins the 'Contoso' domain using the domain controller 'dc1.contoso.com'.
+Note: this requires an AD credential to join the domain.
+
+```powershell
+Configuration Example
+{
+    param
+    (
+        [Parameter()]
+        [System.String[]]
+        $NodeName = 'localhost',
+
+        [Parameter(Mandatory = $true)]
+        [ValidateNotNullorEmpty()]
+        [System.Management.Automation.PSCredential]
+        $Credential
+    )
+
+    Import-DscResource -Module ComputerManagementDsc
+
+    Node $NodeName
+    {
+        Computer JoinDomain
+        {
+            Name       = 'Server01'
+            DomainName = 'Contoso'
+            Credential = $Credential # Credential to join to domain
+            Server     = 'dc1.contoso.com'
+        }
+    }
+}
+```
 

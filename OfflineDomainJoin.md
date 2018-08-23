@@ -20,7 +20,7 @@ request file.
 This example will join the computer to a domain using the ODJ
 request file C:\ODJ\ODJRequest.txt.
 
-````powershell
+```powershell
 Configuration Example
 {
     param
@@ -41,5 +41,5 @@ Configuration Example
         }
     }
 }
-````
+```
 

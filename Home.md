@@ -33,6 +33,7 @@ Get-DscResource -Module ComputerManagementDsc
 - [Computer](Computer)
 - [OfflineDomainJoin](OfflineDomainJoin)
 - [PowerPlan](PowerPlan)
+- [PowerShellExecutionPolicy](PowerShellExecutionPolicy)
 - [ScheduledTask](ScheduledTask)
 - [TimeZone](TimeZone)
 - [VirtualMemory](VirtualMemory)

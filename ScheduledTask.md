@@ -10,7 +10,7 @@
 | **ActionExecutable** | Write | string | The path to the .exe for this task ||
 | **ActionArguments** | Write | string | The arguments to pass the executable ||
 | **ActionWorkingPath** | Write | string | The working path to specify for the executable ||
-| **ScheduleType** | Write | string | When should the task be executed |Once,  Daily,  Weekly,  AtStartup,  AtLogOn|
+| **ScheduleType** | Write | string | When should the task be executed |Once,  Daily,  Weekly,  AtStartup,  AtLogOn,  OnEvent|
 | **RepeatInterval** | Write | String | How many units (minutes, hours, days) between each run of this task? ||
 | **StartTime** | Write | DateTime | The time of day this task should start at - defaults to 12:00 AM. Not valid for AtLogon and AtStartup tasks ||
 | **Ensure** | Write | string | Present if the task should exist, Absent if it should be removed |Present, Absent|
@@ -45,6 +45,8 @@
 | **RunOnlyIfNetworkAvailable** | Write | Boolean | Indicates that Task Scheduler runs the task only when a network is available. Task Scheduler uses the NetworkID parameter and NetworkName parameter that you specify in this cmdlet to determine if the network is available. ||
 | **RunLevel** | Write | String | Specifies the level of user rights that Task Scheduler uses to run the tasks that are associated with the principal. Defaults to 'Limited'. |Limited, Highest|
 | **LogonType** | Write | String | Specifies the security logon method that Task Scheduler uses to run the tasks that are associated with the principal. |Group, Interactive, InteractiveOrPassword, None, Password, S4U, ServiceAccount|
+| **EventSubscription** | Write | String | Specifies the EventSubscription in XML. This can be easily generated using the Windows Eventlog Viewer. For the query schema please check: https://docs.microsoft.com/en-us/windows/desktop/WES/queryschema-schema. Can only be used in combination with ScheduleType OnEvent ||
+| **Delay** | Write | String | Specifies a delay to the start of the trigger. The delay is a static delay before the task is executed. Can only be used in combination with ScheduleType OnEvent ||
 
 ## Description
 
@@ -63,7 +65,7 @@ each time. The task will run even if the previous task is still running and it
 will prevent hard termintaing of the previously running task instance. The task
 execution will have no time limit.
 
-````powershell
+```powershell
 Configuration Example
 {
     param
@@ -95,7 +97,7 @@ Configuration Example
         }
     }
 }
-````
+```
 
 ### Example 2
 
@@ -104,7 +106,7 @@ task folder 'MyTasks' that starts a new powershell process once. The task will
 execute using the credential passed into the $Credential parameter, but only when
 the user contained in the $Credential is logged on.
 
-````powershell
+```powershell
 Configuration Example
 {
     param
@@ -136,14 +138,14 @@ Configuration Example
         }
     }
 }
-````
+```
 
 ### Example 3
 
 This example disables the built-in scheduled task called
 'CreateExplorerShellUnelevatedTask'.
 
-````powershell
+```powershell
 Configuration Example
 {
     param
@@ -165,14 +167,14 @@ Configuration Example
         }
     }
 }
-````
+```
 
 ### Example 4
 
 This example deletes the built-in scheduled task called
 'CreateExplorerShellUnelevatedTask'.
 
-````powershell
+```powershell
 Configuration Example
 {
     param
@@ -194,9 +196,45 @@ Configuration Example
         }
     }
 }
-````
+```
 
 ### Example 5
+
+This example creates a scheduled task called 'TriggerOnServiceFailures' in the folder
+root folder. The task is delayed by exactly 30 seconds each time. The task will run when
+an error event 7001 of source Service Control Manager is generated in the system log.
+When a service crashes, it waits for 30 seconds and then starts a new PowerShell instance,
+in which the file c:\temp\seeme.txt get's created with the value 'Worked!'
+
+```powershell
+Configuration Example
+{
+    param
+    (
+        [Parameter()]
+        [System.String[]]
+        $NodeName = 'localhost'
+    )
+
+    Import-DscResource -ModuleName ComputerManagementDsc
+
+    Node $NodeName
+    {
+        ScheduledTask ServiceEventManager 
+        {
+            TaskName = 'TriggerOnServiceFailures'
+            Ensure = 'Present'
+            ScheduleType = 'OnEvent'
+            ActionExecutable = 'C:\windows\system32\WindowsPowerShell\v1.0\powershell.exe'
+            ActionArguments = '-Command Set-Content -Path c:\temp\seeme.txt -Value ''Worked!'''
+            EventSubscription = '<QueryList><Query Id="0" Path="System"><Select Path="System">*[System[Provider[@Name=''Service Control Manager''] and (Level=2) and (EventID=7001)]]</Select></Query></QueryList>'
+            Delay = '00:00:30'
+        }
+    }
+}
+```
+
+### Example 6
 
 This example creates a scheduled task called 'Test task Daily' in the folder
 task folder 'MyTasks' that starts a new powershell process every day at 00:00 repeating
@@ -204,7 +242,7 @@ every 15 minutes for 8 hours. If the task fails it will be restarted after 5 min
 and it will be restarted a maximum of two times. It will only run if the network
 is connected and will wake the machine up to execute the task.
 
-````powershell
+```powershell
 Configuration Example
 {
     param
@@ -234,15 +272,15 @@ Configuration Example
         }
     }
 }
-````
+```
 
-### Example 6
+### Example 7
 
 This example creates a scheduled task called 'Test task Daily Indefinitely' in the folder
 task folder 'MyTasks' that starts a new powershell process every day at 00:00 repeating
 every 15 minutes indefinitely.
 
-````powershell
+```powershell
 Configuration Example
 {
     param
@@ -268,9 +306,9 @@ Configuration Example
         }
     }
 }
-````
+```
 
-### Example 7
+### Example 8
 
 This example creates a scheduled task called 'Test task Weekly' in the folder
 task folder 'MyTasks' that starts a new powershell process every week on
@@ -278,7 +316,7 @@ Monday, Wednesday and Saturday at 00:00 repeating every 15 minutes for 8 hours.
 The task will be hidden and will be allowed to start if the machine is running
 on batteries. The task will be compatible with Windows 8.
 
-````powershell
+```powershell
 Configuration Example
 {
     param
@@ -308,15 +346,15 @@ Configuration Example
         }
     }
 }
-````
+```
 
-### Example 8
+### Example 9
 
 This example creates a scheduled task called 'Test task Logon' in the folder
 task folder 'MyTasks' that starts a new powershell process when the machine
 is logged on repeating every 15 minutes for 8 hours.
 
-````powershell
+```powershell
 Configuration Example
 {
     param
@@ -341,16 +379,16 @@ Configuration Example
         }
     }
 }
-````
+```
 
-### Example 9
+### Example 10
 
 This example creates a scheduled task called 'Test task Startup' in the folder
 task folder 'MyTasks' that starts a new powershell process when the machine
 is started up repeating every 15 minutes for 8 hours.
 
 
-````powershell
+```powershell
 Configuration Example
 {
     param
@@ -375,15 +413,15 @@ Configuration Example
         }
     }
 }
-````
+```
 
-### Example 10
+### Example 11
 
 This example will create a scheduled task that will call PowerShell.exe every 15
 minutes for 4 days to run a script saved locally. The task will start immediately.
 The script will be called as the local system account.
 
-````powershell
+```powershell
 Configuration Example
 {
     param
@@ -408,15 +446,15 @@ Configuration Example
         }
     }
 }
-````
+```
 
-### Example 11
+### Example 12
 
 This example will create a scheduled task that will call PowerShell.exe every 15
 minutes indefinitely to run a script saved locally. The task will start immediately.
 The script will be called as the local system account.
 
-````powershell
+```powershell
 Configuration Example
 {
     param
@@ -441,16 +479,16 @@ Configuration Example
         }
     }
 }
-````
+```
 
-### Example 12
+### Example 13
 
 This example creates a scheduled task called 'Test task Run As Highest Privilege'
 in the folder task folder 'MyTasks' that starts a new powershell process once.
 The task will run as the credential passed into the $Credential parameter, running
 with the highest privileges.
 
-````powershell
+```powershell
 Configuration Example
 {
     param
@@ -482,5 +520,5 @@ Configuration Example
         }
     }
 }
-````
+```
 

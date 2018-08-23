@@ -21,7 +21,7 @@ the local computer.
 Example script that sets the paging file to reside on
 drive C with the custom size 2048MB
 
-````powershell
+```powershell
 Configuration Example
 {
     param
@@ -44,5 +44,5 @@ Configuration Example
         }
     }
 }
-````
+```
 
