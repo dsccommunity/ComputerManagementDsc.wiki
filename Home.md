@@ -37,3 +37,4 @@ Get-DscResource -Module ComputerManagementDsc
 - [ScheduledTask](ScheduledTask)
 - [TimeZone](TimeZone)
 - [VirtualMemory](VirtualMemory)
+- [WindowsEventLog](WindowsEventLog)

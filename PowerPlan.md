@@ -6,6 +6,7 @@
 | --- | --- | --- | --- | --- |
 | **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes'. |Yes|
 | **Name** | Required | String | The name of the power plan to activate. ||
+| **IsActive** | Read | Boolean | Determines if the power plan is active. ||
 
 ## Description
 

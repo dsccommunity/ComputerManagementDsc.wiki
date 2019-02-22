@@ -9,3 +9,4 @@
 - [ScheduledTask](ScheduledTask)
 - [TimeZone](TimeZone)
 - [VirtualMemory](VirtualMemory)
+- [WindowsEventLog](WindowsEventLog)

@@ -13,9 +13,11 @@
 | **ScheduleType** | Write | string | When should the task be executed |Once,  Daily,  Weekly,  AtStartup,  AtLogOn,  OnEvent|
 | **RepeatInterval** | Write | String | How many units (minutes, hours, days) between each run of this task? ||
 | **StartTime** | Write | DateTime | The time of day this task should start at - defaults to 12:00 AM. Not valid for AtLogon and AtStartup tasks ||
+| **SynchronizeAcrossTimeZone** | Write | boolean | Enable the scheduled task option to synchronize across time zones. This is enabled by including the timezone offset in the scheduled task trigger. Defaults to false which does not include the timezone offset. ||
 | **Ensure** | Write | string | Present if the task should exist, Absent if it should be removed |Present, Absent|
 | **Enable** | Write | boolean | True if the task should be enabled, false if it should be disabled ||
 | **ExecuteAsCredential** | Write | PSCredential | The credential this task should execute as. If not specified defaults to running as the local system account ||
+| **ExecuteAsGMSA** | Write | string | The gMSA (Group Managed Service Account) this task should execute as. Cannot be used in combination with ExecuteAsCredential. ||
 | **DaysInterval** | Write | Uint32 | Specifies the interval between the days in the schedule. An interval of 1 produces a daily schedule. An interval of 2 produces an every-other day schedule. ||
 | **RandomDelay** | Write | String | Specifies a random amount of time to delay the start time of the trigger. The delay time is a random time between the time the task triggers and the time that you specify in this setting. ||
 | **RepetitionDuration** | Write | String | Specifies how long the repetition pattern repeats after the task starts. May be set to `Indefinitely` to specify an indefinite duration. ||
@@ -236,6 +238,81 @@ Configuration Example
 
 ### Example 6
 
+This example creates a scheduled task called 'Test task Run As gMSA'
+in the folder task folder 'MyTasks' that starts a new powershell process once.
+The task will run as the user passed into the ExecuteAsGMSA parameter.
+
+```powershell
+Configuration Example
+{
+    param
+    (
+        [Parameter()]
+        [System.String[]]
+        $NodeName = 'localhost',
+
+        # Group Managed Service Account must be in the form of DOMAIN\gMSA$ or user@domain.fqdn (UPN)
+        [Parameter()]
+        [ValidatePattern('^\w+\\\w+\$$|\w+@\w+\.\w+')]
+        [System.String]
+        $GroupManagedServiceAccount = 'DOMAIN\gMSA$'
+    )
+
+    Import-DscResource -ModuleName ComputerManagementDsc
+
+    Node $NodeName
+    {
+        ScheduledTask MaintenanceScriptExample
+        {
+            TaskName            = 'Test task Run As gMSA'
+            TaskPath            = '\MyTasks'
+            ActionExecutable    = 'C:\windows\system32\WindowsPowerShell\v1.0\powershell.exe'
+            ScheduleType        = 'Once'
+            ActionWorkingPath   = (Get-Location).Path
+            Enable              = $true
+            ExecuteAsGMSA       = $GroupManagedServiceAccount
+        }
+    }
+}
+```
+
+### Example 7
+
+This example creates a scheduled task called 'Test task sync across time zone enabled'
+in the folder 'MyTasks' that starts a new powershell process once 2018-10-01 01:00
+The task will have the option Synchronize across time zone enabled.
+
+```powershell
+Configuration Example
+{
+    param
+    (
+        [Parameter()]
+        [System.String[]]
+        $NodeName = 'localhost'
+    )
+
+    Import-DscResource -ModuleName ComputerManagementDsc
+
+    Node $NodeName
+    {
+        ScheduledTask ScheduledTaskOnceSynchronizeAcrossTimeZoneEnabled
+        {
+            TaskName                  = 'Test task sync across time zone enabled'
+            TaskPath                  = '\MyTasks\'
+            ActionExecutable          = 'C:\windows\system32\WindowsPowerShell\v1.0\powershell.exe'
+            ScheduleType              = 'Once'
+            StartTime                 = '2018-10-01T01:00:00'
+            SynchronizeAcrossTimeZone = $true
+            ActionWorkingPath         = (Get-Location).Path
+            Enable                    = $true
+        }
+    }
+}
+```
+
+### Example 8
+
 This example creates a scheduled task called 'Test task Daily' in the folder
 task folder 'MyTasks' that starts a new powershell process every day at 00:00 repeating
 every 15 minutes for 8 hours. If the task fails it will be restarted after 5 minutes
@@ -274,7 +351,7 @@ Configuration Example
 }
 ```
 
-### Example 7
+### Example 9
 
 This example creates a scheduled task called 'Test task Daily Indefinitely' in the folder
 task folder 'MyTasks' that starts a new powershell process every day at 00:00 repeating
@@ -308,7 +385,7 @@ Configuration Example
 }
 ```
 
-### Example 8
+### Example 10
 
 This example creates a scheduled task called 'Test task Weekly' in the folder
 task folder 'MyTasks' that starts a new powershell process every week on
@@ -348,7 +425,7 @@ Configuration Example
 }
 ```
 
-### Example 9
+### Example 11
 
 This example creates a scheduled task called 'Test task Logon' in the folder
 task folder 'MyTasks' that starts a new powershell process when the machine
@@ -381,7 +458,7 @@ Configuration Example
 }
 ```
 
-### Example 10
+### Example 12
 
 This example creates a scheduled task called 'Test task Startup' in the folder
 task folder 'MyTasks' that starts a new powershell process when the machine
@@ -415,7 +492,7 @@ Configuration Example
 }
 ```
 
-### Example 11
+### Example 13
 
 This example will create a scheduled task that will call PowerShell.exe every 15
 minutes for 4 days to run a script saved locally. The task will start immediately.
@@ -448,7 +525,7 @@ Configuration Example
 }
 ```
 
-### Example 12
+### Example 14
 
 This example will create a scheduled task that will call PowerShell.exe every 15
 minutes indefinitely to run a script saved locally. The task will start immediately.
@@ -481,7 +558,7 @@ Configuration Example
 }
 ```
 
-### Example 13
+### Example 15
 
 This example creates a scheduled task called 'Test task Run As Highest Privilege'
 in the folder task folder 'MyTasks' that starts a new powershell process once.

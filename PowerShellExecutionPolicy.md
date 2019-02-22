@@ -19,7 +19,6 @@ policy for different execution scopes.
 This example shows how to configure powershell's execution policy for the specified execution policy scope.
 
 ```powershell
-
 Configuration Example
 {
     Import-DscResource -ModuleName ComputerManagementDsc
@@ -40,7 +39,6 @@ Configuration Example
 This example shows how to configure multiple powershell's execution policy for a specified execution policy scope.
 
 ```powershell
-
 Configuration Example
 {
     Import-DscResource -ModuleName ComputerManagementDsc
