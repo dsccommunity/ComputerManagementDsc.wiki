@@ -26,18 +26,11 @@ Example script that sets the application Windows Event Log
 to a maximum size 4096MB, the logmode to 'Circular' and ensure that it is enabled.
 
 ```powershell
-Configuration Example
+Configuration WindowsEventlog_SetWindowsEventlogSize_Config
 {
-    param
-    (
-        [Parameter()]
-        [System.String[]]
-        $NodeName = 'localhost'
-    )
-
     Import-DSCResource -ModuleName ComputerManagementDsc
 
-    Node $NodeName
+    Node localhost
     {
         WindowsEventLog ApplicationEventlogSize
         {
@@ -57,18 +50,11 @@ to mode AutoBackup and logsize to a maximum size of 2048MB
 with a logfile retention for 10 days and ensure it is enabled.
 
 ```powershell
-Configuration Example
+Configuration WindowsEventlog_SetWindowsEventlogLogMode_Config
 {
-    param
-    (
-        [Parameter()]
-        [System.String[]]
-        $NodeName = 'localhost'
-    )
-
     Import-DSCResource -ModuleName ComputerManagementDsc
 
-    Node $NodeName
+    Node localhost
     {
         WindowsEventLog ApplicationEventlogMode
         {
@@ -88,18 +74,11 @@ Example script that sets the Dsc Analytic Windows Event Log
 to size maximum size 4096MB, with logmode 'Retain' and ensure it is enabled.
 
 ```powershell
-Configuration Example
+Configuration WindowsEventlog_EnableWindowsEventLog_Config
 {
-    param
-    (
-        [Parameter()]
-        [System.String[]]
-        $NodeName = 'localhost'
-    )
-
     Import-DSCResource -ModuleName ComputerManagementDsc
 
-    Node $NodeName
+    Node localhost
     {
         WindowsEventLog Enable-DscAnalytic
         {
@@ -119,18 +98,11 @@ Example script that sets the application Windows Event Log
 logmode to 'Autobackup' with 30 days retention and ensure it is enabled.
 
 ```powershell
-Configuration Example
+Configuration WindowsEventlog_SetWindowsEventlogLogMode_Config
 {
-    param
-    (
-        [Parameter()]
-        [System.String[]]
-        $NodeName = 'localhost'
-    )
-
     Import-DSCResource -ModuleName ComputerManagementDsc
 
-    Node $NodeName
+    Node localhost
     {
         WindowsEventLog ApplicationEventlogSize
         {
@@ -150,18 +122,11 @@ logmode to 'Circular' with 30 days retention,
 with a Security Desriptor and ensure it is enabled.
 
 ```powershell
-Configuration Example
+Configuration WindowsEventlog_SetWindowsEventlogSecurityDescriptor_Config
 {
-    param
-    (
-        [Parameter()]
-        [System.String[]]
-        $NodeName = 'localhost'
-    )
-
     Import-DSCResource -ModuleName ComputerManagementDsc
 
-    Node $NodeName
+    Node localhost
     {
         WindowsEventLog ApplicationEventlogSize
         {
@@ -180,18 +145,11 @@ Configuration Example
 Example script that disables the given Windows Event Log.
 
 ```powershell
-Configuration Example
+Configuration WindowsEventlog_DisableWindowsEventlog_Config
 {
-    param
-    (
-        [Parameter()]
-        [System.String[]]
-        $NodeName = 'localhost'
-    )
-
     Import-DSCResource -ModuleName ComputerManagementDsc
 
-    Node $NodeName
+    Node localhost
     {
         WindowsEventLog Enable-DscAnalytic
         {

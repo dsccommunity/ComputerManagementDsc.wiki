@@ -19,21 +19,14 @@ the local computer.
 ### Example 1
 
 Example script that sets the paging file to reside on
-drive C with the custom size 2048MB
+drive C with the custom size 2048MB.
 
 ```powershell
-Configuration Example
+Configuration VirtualMemory_SetVirtualMemory_Config
 {
-    param
-    (
-        [Parameter()]
-        [System.String[]]
-        $NodeName = 'localhost'
-    )
-
     Import-DSCResource -ModuleName ComputerManagementDsc
 
-    Node $NodeName
+    Node localhost
     {
         VirtualMemory PagingSettings
         {

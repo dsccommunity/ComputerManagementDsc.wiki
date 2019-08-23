@@ -27,18 +27,11 @@ This configuration will set the computer name to 'Server01'
 and make it part of 'ContosoWorkgroup' Workgroup.
 
 ```powershell
-Configuration Example
+Configuration Computer_RenameComputerAndSetWorkgroup_Config
 {
-    param
-    (
-        [Parameter()]
-        [System.String[]]
-        $NodeName = 'localhost'
-    )
-
     Import-DscResource -Module ComputerManagementDsc
 
-    Node $NodeName
+    Node localhost
     {
         Computer NewNameAndWorkgroup
         {
@@ -56,14 +49,10 @@ joins the 'Contoso' domain.
 Note: this requires an AD credential to join the domain.
 
 ```powershell
-Configuration Example
+Configuration Computer_JoinDomain_Config
 {
     param
     (
-        [Parameter()]
-        [System.String[]]
-        $NodeName = 'localhost',
-
         [Parameter(Mandatory = $true)]
         [ValidateNotNullorEmpty()]
         [System.Management.Automation.PSCredential]
@@ -72,7 +61,7 @@ Configuration Example
 
     Import-DscResource -Module ComputerManagementDsc
 
-    Node $NodeName
+    Node localhost
     {
         Computer JoinDomain
         {
@@ -92,14 +81,10 @@ Note: this requires a credential for renaming the machine on the
 domain.
 
 ```powershell
-Configuration Example
+Configuration Computer_RenameComputerInDomain_Config
 {
     param
     (
-        [Parameter()]
-        [System.String[]]
-        $NodeName = 'localhost',
-
         [Parameter(Mandatory = $true)]
         [ValidateNotNullorEmpty()]
         [System.Management.Automation.PSCredential]
@@ -108,7 +93,7 @@ Configuration Example
 
     Import-DscResource -Module ComputerManagementDsc
 
-    Node $NodeName
+    Node localhost
     {
         Computer NewName
         {
@@ -125,18 +110,11 @@ This example will set the machine name to 'Server01' while remaining
 in the workgroup.
 
 ```powershell
-Configuration Example
+Configuration Computer_RenameComputerInWorkgroup_Config
 {
-    param
-    (
-        [Parameter()]
-        [System.String[]]
-        $NodeName = 'localhost'
-    )
-
     Import-DscResource -Module ComputerManagementDsc
 
-    Node $NodeName
+    Node localhost
     {
         Computer NewName
         {
@@ -153,14 +131,10 @@ to the 'ContosoWorkgroup' Workgroup.
 Note: this requires a credential.
 
 ```powershell
-Configuration Example
+Configuration Computer_UnjoinDomainAndJoinWorkgroup_Config
 {
     param
     (
-        [Parameter()]
-        [System.String[]]
-        $NodeName = 'localhost',
-
         [Parameter(Mandatory = $true)]
         [ValidateNotNullorEmpty()]
         [System.Management.Automation.PSCredential]
@@ -169,7 +143,7 @@ Configuration Example
 
     Import-DscResource -Module ComputerManagementDsc
 
-    Node $NodeName
+    Node localhost
     {
         Computer JoinWorkgroup
         {
@@ -183,25 +157,18 @@ Configuration Example
 
 ### Example 6
 
-This example will set the computer description
+This example will set the computer description.
 
 ```powershell
-Configuration Example
+Configuration Computer_SetComputerDescriptionInWorkgroup_Config
 {
-    param
-    (
-        [Parameter()]
-        [System.String[]]
-        $NodeName = 'localhost'
-    )
-
     Import-DscResource -Module ComputerManagementDsc
 
-    Node $NodeName
+    Node localhost
     {
         Computer NewDescription
         {
-            Name = 'localhost'
+            Name        = 'localhost'
             Description = 'This is my computer.'
         }
     }
@@ -215,14 +182,10 @@ joins the 'Contoso' domain using the domain controller 'dc1.contoso.com'.
 Note: this requires an AD credential to join the domain.
 
 ```powershell
-Configuration Example
+Configuration Computer_JoinDomainSpecifyingDC_Config
 {
     param
     (
-        [Parameter()]
-        [System.String[]]
-        $NodeName = 'localhost',
-
         [Parameter(Mandatory = $true)]
         [ValidateNotNullorEmpty()]
         [System.Management.Automation.PSCredential]
@@ -231,7 +194,7 @@ Configuration Example
 
     Import-DscResource -Module ComputerManagementDsc
 
-    Node $NodeName
+    Node localhost
     {
         Computer JoinDomain
         {

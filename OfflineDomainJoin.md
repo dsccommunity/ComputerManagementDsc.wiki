@@ -21,18 +21,11 @@ This example will join the computer to a domain using the ODJ
 request file C:\ODJ\ODJRequest.txt.
 
 ```powershell
-Configuration Example
+Configuration OfflineDomainJoin_JoinDomainUsingODJBlob_Config
 {
-    param
-    (
-        [Parameter()]
-        [System.String[]]
-        $NodeName = 'localhost'
-    )
-
     Import-DscResource -ModuleName ComputerManagementDsc
 
-    Node $NodeName
+    Node localhost
     {
         OfflineDomainJoin ODJ
         {

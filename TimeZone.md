@@ -23,18 +23,11 @@ This example sets the current time zone on the node
 to 'Tonga Standard Time'.
 
 ```powershell
-Configuration Example
+Configuration TimeZone_SetTimeZone_Config
 {
-    param
-    (
-        [Parameter()]
-        [System.String[]]
-        $NodeName = 'localhost'
-    )
-
     Import-DSCResource -ModuleName ComputerManagementDsc
 
-    Node $NodeName
+    Node localhost
     {
         TimeZone TimeZoneExample
         {
