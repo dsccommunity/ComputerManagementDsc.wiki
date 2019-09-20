@@ -37,6 +37,7 @@ Get-DscResource -Module ComputerManagementDsc
 - [PowerShellExecutionPolicy](PowerShellExecutionPolicy)
 - [RemoteDesktopAdmin](RemoteDesktopAdmin)
 - [ScheduledTask](ScheduledTask)
+- [SmbShare](SmbShare)
 - [TimeZone](TimeZone)
 - [VirtualMemory](VirtualMemory)
 - [WindowsEventLog](WindowsEventLog)
