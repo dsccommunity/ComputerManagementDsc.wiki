@@ -4,15 +4,15 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Name** | Key | String | The desired computer name. ||
-| **DomainName** | Write | String | The name of the domain to join. ||
-| **JoinOU** | Write | String | The distinguished name of the organizational unit that the computer account will be created in. ||
-| **Credential** | Write | PSCredential | Credential to be used to join a domain. ||
-| **UnjoinCredential** | Write | PSCredential | Credential to be used to leave a domain. ||
-| **WorkGroupName** | Write | String | The name of the workgroup. ||
-| **Description** | Write | String | The value assigned here will be set as the local computer description. ||
-| **Server** | Write | String | The Active Directory Domain Controller to use to join the domain ||
-| **CurrentOU** | Read | String | A read-only property that specifies the organizational unit that the computer account is currently in. ||
+| **Name** | Key | String | The desired computer name. | |
+| **DomainName** | Write | String | The name of the domain to join. | |
+| **JoinOU** | Write | String | The distinguished name of the organizational unit that the computer account will be created in. | |
+| **Credential** | Write | PSCredential | Credential to be used to join a domain. | |
+| **UnjoinCredential** | Write | PSCredential | Credential to be used to leave a domain. | |
+| **WorkGroupName** | Write | String | The name of the workgroup. | |
+| **Description** | Write | String | The value assigned here will be set as the local computer description. | |
+| **Server** | Write | String | The Active Directory Domain Controller to use to join the domain | |
+| **CurrentOU** | Read | String | A read-only property that specifies the organizational unit that the computer account is currently in. | |
 
 ## Description
 

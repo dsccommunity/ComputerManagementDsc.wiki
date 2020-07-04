@@ -1,12 +1,14 @@
 # Welcome to the ComputerManagementDsc wiki
 
+<sup>*ComputerManagementDsc v8.4.0-preview0001*</sup>
+
 Here you will find all the information you need to make use of the ComputerManagementDsc
 DSC resources, including details of the resources that are available, current
 capabilities and known issues, and information to help plan a DSC based
 implementation of ComputerManagementDsc.
 
 Please leave comments, feature requests, and bug reports in then
-[issues section](../issues) for this module.
+[issues section](https://github.com/dsccommunity/ComputerManagementDsc/issues) for this module.
 
 ## Getting started
 
@@ -28,21 +30,6 @@ DSC resources available:
 Get-DscResource -Module ComputerManagementDsc
 ```
 
-## Included resources
+## Change Log
 
-- [Computer](Computer)
-- [IEEnhancedSecurityConfiguration](IEEnhancedSecurityConfiguration)
-- [OfflineDomainJoin](OfflineDomainJoin)
-- [PendingReboot](PendingReboot)
-- [PowerPlan](PowerPlan)
-- [PowerShellExecutionPolicy](PowerShellExecutionPolicy)
-- [RemoteDesktopAdmin](RemoteDesktopAdmin)
-- [ScheduledTask](ScheduledTask)
-- [SmbServerConfiguration](SmbServerConfiguration)
-- [SmbShare](SmbShare)
-- [SystemLocale](SystemLocale)
-- [TimeZone](TimeZone)
-- [UserAccountControl](UserAccountControl)
-- [VirtualMemory](VirtualMemory)
-- [WindowsCapability](WindowsCapability)
-- [WindowsEventLog](WindowsEventLog)
+A full list of changes in each version can be found in the [change log](https://github.com/dsccommunity/ComputerManagementDsc/blob/master/CHANGELOG.md).

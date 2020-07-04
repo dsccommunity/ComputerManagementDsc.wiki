@@ -4,8 +4,8 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **ExecutionPolicyScope** | Key | String | Defines the scope for the preference of the Windows PowerShell execution policy. |CurrentUser, LocalMachine, MachinePolicy, Process, UserPolicy|
-| **ExecutionPolicy** | Required | String | Changes the preference for the Windows PowerShell execution policy. |Bypass, Restricted, AllSigned, RemoteSigned, Unrestricted|
+| **ExecutionPolicyScope** | Key | String | Defines the scope for the preference of the Windows PowerShell execution policy. | CurrentUser, LocalMachine, MachinePolicy, Process, UserPolicy |
+| **ExecutionPolicy** | Required | String | Changes the preference for the Windows PowerShell execution policy. | Bypass, Restricted, AllSigned, RemoteSigned, Unrestricted |
 
 ## Description
 
