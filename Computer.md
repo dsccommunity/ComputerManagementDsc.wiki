@@ -1,4 +1,4 @@
-﻿# Computer
+# Computer
 
 ## Parameters
 

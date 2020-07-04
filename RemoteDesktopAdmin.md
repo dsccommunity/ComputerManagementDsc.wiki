@@ -1,4 +1,4 @@
-﻿# RemoteDesktopAdmin
+# RemoteDesktopAdmin
 
 ## Parameters
 

@@ -1,29 +1,29 @@
-﻿# ScheduledTask
+# ScheduledTask
 
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **TaskName** | Key | string | The name of the task. ||
-| **TaskPath** | Write | string | The path to the task - defaults to the root directory. ||
-| **Description** | Write | string | The task description. ||
-| **ActionExecutable** | Write | string | The path to the .exe for this task. ||
-| **ActionArguments** | Write | string | The arguments to pass the executable. ||
-| **ActionWorkingPath** | Write | string | The working path to specify for the executable. ||
-| **ScheduleType** | Write | string | When should the task be executed. |Once,  Daily,  Weekly,  AtStartup,  AtLogOn,  OnEvent|
+| **TaskName** | Key | String | The name of the task. ||
+| **TaskPath** | Write | String | The path to the task - defaults to the root directory. ||
+| **Description** | Write | String | The task description. ||
+| **ActionExecutable** | Write | String | The path to the .exe for this task. ||
+| **ActionArguments** | Write | String | The arguments to pass the executable. ||
+| **ActionWorkingPath** | Write | String | The working path to specify for the executable. ||
+| **ScheduleType** | Write | String | When should the task be executed. |Once, Daily, Weekly, AtStartup, AtLogOn, OnEvent|
 | **RepeatInterval** | Write | String | How many units (minutes, hours, days) between each run of this task? ||
 | **StartTime** | Write | DateTime | The time of day this task should start at - defaults to 12:00 AM. Not valid for AtLogon and AtStartup tasks. ||
-| **SynchronizeAcrossTimeZone** | Write | boolean | Enable the scheduled task option to synchronize across time zones. This is enabled by including the timezone offset in the scheduled task trigger. Defaults to false which does not include the timezone offset. ||
-| **Ensure** | Write | string | Present if the task should exist, Absent if it should be removed. |Present, Absent|
-| **Enable** | Write | boolean | True if the task should be enabled, false if it should be disabled. ||
-| **BuiltInAccount** | Write | string | Run the task as one of the built in service accounts. When set ExecuteAsCredential will be ignored and LogonType will be set to 'ServiceAccount'. |SYSTEM,  LOCAL SERVICE,  NETWORK SERVICE|
+| **SynchronizeAcrossTimeZone** | Write | Boolean | Enable the scheduled task option to synchronize across time zones. This is enabled by including the timezone offset in the scheduled task trigger. Defaults to false which does not include the timezone offset. ||
+| **Ensure** | Write | String | Present if the task should exist, Absent if it should be removed. |Present, Absent|
+| **Enable** | Write | Boolean | True if the task should be enabled, false if it should be disabled. ||
+| **BuiltInAccount** | Write | String | Run the task as one of the built in service accounts. When set ExecuteAsCredential will be ignored and LogonType will be set to 'ServiceAccount'. |SYSTEM, LOCAL SERVICE, NETWORK SERVICE|
 | **ExecuteAsCredential** | Write | PSCredential | The credential this task should execute as. If not specified defaults to running as the local system account. ||
-| **ExecuteAsGMSA** | Write | string | The gMSA (Group Managed Service Account) this task should execute as. Cannot be used in combination with ExecuteAsCredential or BuiltInAccount. ||
-| **DaysInterval** | Write | Uint32 | Specifies the interval between the days in the schedule. An interval of 1 produces a daily schedule. An interval of 2 produces an every-other day schedule. ||
+| **ExecuteAsGMSA** | Write | String | The gMSA (Group Managed Service Account) this task should execute as. Cannot be used in combination with ExecuteAsCredential or BuiltInAccount. ||
+| **DaysInterval** | Write | UInt32 | Specifies the interval between the days in the schedule. An interval of 1 produces a daily schedule. An interval of 2 produces an every-other day schedule. ||
 | **RandomDelay** | Write | String | Specifies a random amount of time to delay the start time of the trigger. The delay time is a random time between the time the task triggers and the time that you specify in this setting. ||
 | **RepetitionDuration** | Write | String | Specifies how long the repetition pattern repeats after the task starts. May be set to `Indefinitely` to specify an indefinite duration. ||
-| **DaysOfWeek** | Write | String[] | Specifies an array of the days of the week on which Task Scheduler runs the task. ||
-| **WeeksInterval** | Write | Uint32 | Specifies the interval between the weeks in the schedule. An interval of 1 produces a weekly schedule. An interval of 2 produces an every-other week schedule. ||
+| **DaysOfWeek** | Write | StringArray[] | Specifies an array of the days of the week on which Task Scheduler runs the task. ||
+| **WeeksInterval** | Write | UInt32 | Specifies the interval between the weeks in the schedule. An interval of 1 produces a weekly schedule. An interval of 2 produces an every-other week schedule. ||
 | **User** | Write | String | Specifies the identifier of the user for a trigger that starts a task when a user logs on. ||
 | **DisallowDemandStart** | Write | Boolean | Indicates whether the task is prohibited to run on demand or not. Defaults to $false. ||
 | **DisallowHardTerminate** | Write | Boolean | Indicates whether the task is prohibited to be terminated or not. Defaults to $false. ||
@@ -41,9 +41,9 @@
 | **RestartOnIdle** | Write | Boolean | Indicates that Task Scheduler restarts the task when the computer cycles into an idle condition more than once. ||
 | **DontStopOnIdleEnd** | Write | Boolean | Indicates that Task Scheduler does not terminate the task if the idle condition ends before the task is completed. ||
 | **ExecutionTimeLimit** | Write | String | Specifies the amount of time that Task Scheduler is allowed to complete the task. ||
-| **MultipleInstances** | Write | String | Specifies the policy that defines how Task Scheduler handles multiple instances of the task. |IgnoreNew, Parallel, Queue|
-| **Priority** | Write | Uint32 | Specifies the priority level of the task. Priority must be an integer from 0 (highest priority) to 10 (lowest priority). The default value is 7. Priority levels 7 and 8 are used for background tasks. Priority levels 4, 5, and 6 are used for interactive tasks. ||
-| **RestartCount** | Write | Uint32 | Specifies the number of times that Task Scheduler attempts to restart the task. ||
+| **MultipleInstances** | Write | String | Specifies the policy that defines how Task Scheduler handles multiple instances of the task. |IgnoreNew, Parallel, Queue, StopExisting|
+| **Priority** | Write | UInt32 | Specifies the priority level of the task. Priority must be an integer from 0 (highest priority) to 10 (lowest priority). The default value is 7. Priority levels 7 and 8 are used for background tasks. Priority levels 4, 5, and 6 are used for interactive tasks. ||
+| **RestartCount** | Write | UInt32 | Specifies the number of times that Task Scheduler attempts to restart the task. ||
 | **RestartInterval** | Write | String | Specifies the amount of time that Task Scheduler attempts to restart the task. ||
 | **RunOnlyIfNetworkAvailable** | Write | Boolean | Indicates that Task Scheduler runs the task only when a network is available. Task Scheduler uses the NetworkID parameter and NetworkName parameter that you specify in this cmdlet to determine if the network is available. ||
 | **RunLevel** | Write | String | Specifies the level of user rights that Task Scheduler uses to run the tasks that are associated with the principal. Defaults to 'Limited'. |Limited, Highest|
@@ -56,6 +56,40 @@
 The resource is used to define basic run once or recurring scheduled tasks
 on the local computer. It can also be used to delete or disable built-in
 scheduled tasks.
+
+## Known Issues
+
+One of the values needed for the `MultipleInstances` parameter is missing from the
+`Microsoft.PowerShell.Cmdletization.GeneratedTypes.ScheduledTask.MultipleInstancesEnum`
+enumerator. There are four valid values defined for the `MultipleInstances` property of the
+Task Settings ([TaskSettings.MultipleInstances Property](https://docs.microsoft.com/en-us/windows/win32/taskschd/tasksettings-multipleinstances "TaskSettings.MultipleInstances Property")).
+The `MultipleInstancesEnum` enumerator has three values, which can be mapped to three
+of the four valid values, but there is no value corresponding to `TASK_INSTANCES_STOP_EXISTING`.
+The result of this omission is that a workaround is required to
+accommodate the `StopExisting` value for the `MultipleInstances` parameter,
+which would not be necessary if the enumerator had all four valid values.
+
+### ExecuteAsCredential
+
+#### When Using a BUILTIN Group
+
+When creating a scheduled task that uses an `ExecuteAsCredential` that
+is one of the 'BUILTIN' groups (e.g. 'BUILTIN\Users'), specifying the
+username to include the 'BUILTIN' domain name will result in the resource
+never going into state. The same behavior will also occur if setting a
+'BUILTIN' group in the UI.
+
+To prevent this issue, set the username in the `ExecuteAsCredential` to the
+name of the group only (e.g. 'Users').
+
+#### When Using a Domain User/Group
+
+When creating a scheduled task that uses an `ExecuteAsCredential` that
+is a domain user or group, (e.g. 'CONTOSO\ServiceUser'), the domain
+name must be included, otherwise the resource will not go into state.
+
+To prevent this issue, set the username in the `ExecuteAsCredential` to the
+name of the group only (e.g. 'CONTOSO\ServiceUser').
 
 ## Examples
 

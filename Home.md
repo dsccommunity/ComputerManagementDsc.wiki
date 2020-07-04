@@ -31,13 +31,18 @@ Get-DscResource -Module ComputerManagementDsc
 ## Included resources
 
 - [Computer](Computer)
+- [IEEnhancedSecurityConfiguration](IEEnhancedSecurityConfiguration)
 - [OfflineDomainJoin](OfflineDomainJoin)
 - [PendingReboot](PendingReboot)
 - [PowerPlan](PowerPlan)
 - [PowerShellExecutionPolicy](PowerShellExecutionPolicy)
 - [RemoteDesktopAdmin](RemoteDesktopAdmin)
 - [ScheduledTask](ScheduledTask)
+- [SmbServerConfiguration](SmbServerConfiguration)
 - [SmbShare](SmbShare)
+- [SystemLocale](SystemLocale)
 - [TimeZone](TimeZone)
+- [UserAccountControl](UserAccountControl)
 - [VirtualMemory](VirtualMemory)
+- [WindowsCapability](WindowsCapability)
 - [WindowsEventLog](WindowsEventLog)

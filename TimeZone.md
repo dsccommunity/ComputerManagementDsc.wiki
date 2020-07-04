@@ -1,4 +1,4 @@
-﻿# TimeZone
+# TimeZone
 
 ## Parameters
 

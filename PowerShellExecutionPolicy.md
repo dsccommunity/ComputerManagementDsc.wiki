@@ -1,4 +1,4 @@
-﻿# PowerShellExecutionPolicy
+# PowerShellExecutionPolicy
 
 ## Parameters
 

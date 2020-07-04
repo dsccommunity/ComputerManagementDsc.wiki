@@ -1,4 +1,4 @@
-﻿# OfflineDomainJoin
+# OfflineDomainJoin
 
 ## Parameters
 
