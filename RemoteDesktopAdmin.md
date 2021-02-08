@@ -4,9 +4,9 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' | Yes |
-| **Ensure** | Write | String | Determines whether or not the computer should accept remote desktop connections.  Present sets the value to Enabled and Absent sets the value to Disabled. | Present, Absent |
-| **UserAuthentication** | Write | String | Setting this value to Secure configures the machine to require Network Level Authentication (NLA) for remote desktop connections. | Secure, NonSecure |
+| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' | `Yes` |
+| **Ensure** | Write | String | Determines whether or not the computer should accept remote desktop connections.  Present sets the value to Enabled and Absent sets the value to Disabled. | `Present`, `Absent` |
+| **UserAuthentication** | Write | String | Setting this value to Secure configures the machine to require Network Level Authentication (NLA) for remote desktop connections. | `Secure`, `NonSecure` |
 
 ## Description
 

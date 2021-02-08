@@ -4,16 +4,16 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes'. | Yes |
-| **NotificationLevel** | Write | String | Specifies the desired notification level for the User Account Control setting. This parameter can not be used at the same time as any of the granular parameters. | AlwaysNotify, AlwaysNotifyAndAskForCredentials, NotifyChanges, NotifyChangesWithoutDimming, NeverNotify, NeverNotifyAndDisableAll |
-| **FilterAdministratorToken** | Write | UInt16 | Specifies the mode for the built-in administrator account (RID 500). | 0, 1 |
-| **ConsentPromptBehaviorAdmin** | Write | UInt16 | Specifies the prompt behavior for the Consent Administrator. | 0, 1, 2, 3, 4, 5 |
-| **ConsentPromptBehaviorUser** | Write | UInt16 | Specifies how the operations that requires elevation is handled for users. | 0, 1, 3 |
-| **EnableInstallerDetection** | Write | UInt16 | Specifies how package installations are handled. | 0, 1 |
-| **ValidateAdminCodeSignatures** | Write | UInt16 | Specifies how cryptographic signatures on interactive applications are handled. | 0, 1 |
-| **EnableLua** | Write | UInt16 | Specifies how the 'administrator in Admin Approval Mode' user type are handled. | 0, 1 |
-| **PromptOnSecureDesktop** | Write | UInt16 | Specifies if secure desktop prompting are used. | 0, 1 |
-| **EnableVirtualization** | Write | UInt16 | Specifies how redirection of legacy application File and Registry writes are handled. | 0, 1 |
+| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes'. | `Yes` |
+| **NotificationLevel** | Write | String | Specifies the desired notification level for the User Account Control setting. This parameter can not be used at the same time as any of the granular parameters. | `AlwaysNotify`, `AlwaysNotifyAndAskForCredentials`, `NotifyChanges`, `NotifyChangesWithoutDimming`, `NeverNotify`, `NeverNotifyAndDisableAll` |
+| **FilterAdministratorToken** | Write | UInt16 | Specifies the mode for the built-in administrator account (RID 500). | `0`, `1` |
+| **ConsentPromptBehaviorAdmin** | Write | UInt16 | Specifies the prompt behavior for the Consent Administrator. | `0`, `1`, `2`, `3`, `4`, `5` |
+| **ConsentPromptBehaviorUser** | Write | UInt16 | Specifies how the operations that requires elevation is handled for users. | `0`, `1`, `3` |
+| **EnableInstallerDetection** | Write | UInt16 | Specifies how package installations are handled. | `0`, `1` |
+| **ValidateAdminCodeSignatures** | Write | UInt16 | Specifies how cryptographic signatures on interactive applications are handled. | `0`, `1` |
+| **EnableLua** | Write | UInt16 | Specifies how the 'administrator in Admin Approval Mode' user type are handled. | `0`, `1` |
+| **PromptOnSecureDesktop** | Write | UInt16 | Specifies if secure desktop prompting are used. | `0`, `1` |
+| **EnableVirtualization** | Write | UInt16 | Specifies how redirection of legacy application File and Registry writes are handled. | `0`, `1` |
 | **SuppressRestart** | Write | Boolean | Specifies if a restart of the node should be suppressed. By default the node will be restarted if the value is changed. | |
 
 ## Description

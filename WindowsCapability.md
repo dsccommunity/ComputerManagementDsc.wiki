@@ -5,8 +5,8 @@
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **Name** | Key | String | Specifies the name of the Windows Capability. | |
-| **Ensure** | Write | String | Specifies whether the Windows Capability should be installed or uninstalled. To install the Windows Capability, set this property to Present. To uninstall the Windows Capability, set the property to Absent. | Present, Absent |
-| **LogLevel** | Write | String | Specifies the given Log Level of a Windows Capability. This is a write only parameter that is used when updating the status of a Windows Capability. If not specified, the default is 'WarningsInfo'. | Errors, Warnings, WarningsInfo |
+| **Ensure** | Write | String | Specifies whether the Windows Capability should be installed or uninstalled. To install the Windows Capability, set this property to Present. To uninstall the Windows Capability, set the property to Absent. | `Present`, `Absent` |
+| **LogLevel** | Write | String | Specifies the given Log Level of a Windows Capability. This is a write only parameter that is used when updating the status of a Windows Capability. If not specified, the default is 'WarningsInfo'. | `Errors`, `Warnings`, `WarningsInfo` |
 | **LogPath** | Write | String | Specifies the full path and file name to log to. This is a write only parameter that is used when updating the status of a Windows Capability. If not specified, the default is '%WINDIR%\Logs\Dism\dism.log'. | |
 
 ## Description

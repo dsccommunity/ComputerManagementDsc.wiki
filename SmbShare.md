@@ -10,13 +10,13 @@
 | **ChangeAccess** | Write | StringArray[] | Specifies which accounts will be granted modify permission to access the SMB share. | |
 | **ConcurrentUserLimit** | Write | UInt32 | Specifies the maximum number of concurrently connected users that the new SMB share may accommodate. If this parameter is set to zero (0), then the number of users is unlimited. The default value is zero (0). | |
 | **EncryptData** | Write | Boolean | Indicates that the SMB share is encrypted. | |
-| **FolderEnumerationMode** | Write | String | Specifies which files and folders in the new SMB share are visible to users. | AccessBased, Unrestricted |
-| **CachingMode** | Write | String | Specifies the caching mode of the offline files for the SMB share. | None, Manual, Programs, Documents, BranchCache |
+| **FolderEnumerationMode** | Write | String | Specifies which files and folders in the new SMB share are visible to users. | `AccessBased`, `Unrestricted` |
+| **CachingMode** | Write | String | Specifies the caching mode of the offline files for the SMB share. | `None`, `Manual`, `Programs`, `Documents`, `BranchCache` |
 | **ContinuouslyAvailable** | Write | Boolean | Specifies whether the SMB share should be continuously available. | |
 | **FullAccess** | Write | StringArray[] | Specifies which accounts are granted full permission to access the SMB share. | |
 | **NoAccess** | Write | StringArray[] | Specifies which accounts are denied access to the SMB share. | |
 | **ReadAccess** | Write | StringArray[] | Specifies which accounts is granted read permission to access the SMB share. | |
-| **Ensure** | Write | String | Specifies if the SMB share should be added or removed. | Present, Absent |
+| **Ensure** | Write | String | Specifies if the SMB share should be added or removed. | `Present`, `Absent` |
 | **Force** | Write | Boolean | Specifies if the SMB share is allowed to be dropped and recreated (required when the path changes). | |
 | **ScopeName** | Write | String | Specifies the scope in which the share should be created. | |
 | **ShareState** | Read | String | Specifies the state of the SMB share. | |

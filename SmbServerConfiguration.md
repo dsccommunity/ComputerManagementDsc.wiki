@@ -4,7 +4,7 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' | Yes |
+| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes' | `Yes` |
 | **AnnounceComment** | Write | String | Specifies the announce comment string. | |
 | **AnnounceServer** | Write | Boolean | Specifies whether this server announces itself by using browser announcements. | |
 | **AsynchronousCredits** | Write | UInt32 | Specifies the asynchronous credits. | |
