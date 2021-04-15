@@ -1,6 +1,6 @@
 # Welcome to the ComputerManagementDsc wiki
 
-<sup>*ComputerManagementDsc v8.4.1-preview0003*</sup>
+<sup>*ComputerManagementDsc v8.5.0-preview0001*</sup>
 
 Here you will find all the information you need to make use of the ComputerManagementDsc
 DSC resources, including details of the resources that are available, current
@@ -32,4 +32,4 @@ Get-DscResource -Module ComputerManagementDsc
 
 ## Change Log
 
-A full list of changes in each version can be found in the [change log](https://github.com/dsccommunity/ComputerManagementDsc/blob/master/CHANGELOG.md).
+A full list of changes in each version can be found in the [change log](https://github.com/dsccommunity/ComputerManagementDsc/blob/main/CHANGELOG.md).

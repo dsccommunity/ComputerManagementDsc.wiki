@@ -8,6 +8,7 @@
 | **Ensure** | Write | String | Specifies whether the Windows Capability should be installed or uninstalled. To install the Windows Capability, set this property to Present. To uninstall the Windows Capability, set the property to Absent. | `Present`, `Absent` |
 | **LogLevel** | Write | String | Specifies the given Log Level of a Windows Capability. This is a write only parameter that is used when updating the status of a Windows Capability. If not specified, the default is 'WarningsInfo'. | `Errors`, `Warnings`, `WarningsInfo` |
 | **LogPath** | Write | String | Specifies the full path and file name to log to. This is a write only parameter that is used when updating the status of a Windows Capability. If not specified, the default is '%WINDIR%\Logs\Dism\dism.log'. | |
+| **Source** | Write | String | Specifies the location of the files that are required to add a Windows capability package to an image. You can specify the Windows directory of a mounted image or a running Windows installation that is shared on the network. | |
 
 ## Description
 
@@ -80,6 +81,31 @@ Configuration WindowsCapability_AddWindowsCapabilitywithLogLevelandLogPath_Confi
             Ensure   = 'Present'
             LogLevel = 'Errors'
             LogPath  = 'C:\Temp\Logfile.log'
+        }
+    }
+}
+```
+
+### Example 4
+
+Example script that adds the Windows Capability OpenSSH.Client~~~~0.0.1.0
+and set the LogLevel to log Errors only and write the Logfile to Path C:\Temp.
+This also uses the Source path for the installation.
+
+```powershell
+Configuration WindowsCapability_AddWindowsCapabilitywithLogLevelLogPathandSource_Config
+{
+    Import-DSCResource -ModuleName ComputerManagementDsc
+
+    Node localhost
+    {
+        WindowsCapability OpenSSHClient
+        {
+            Name     = 'OpenSSH.Client~~~~0.0.1.0'
+            Ensure   = 'Present'
+            LogLevel = 'Errors'
+            LogPath  = 'C:\Temp\Logfile.log'
+            Source   = 'F:\Source\FOD\LanguagesAndOptionalFeatures'
         }
     }
 }
