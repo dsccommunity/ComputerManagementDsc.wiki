@@ -12,6 +12,7 @@
 | **WorkGroupName** | Write | String | The name of the workgroup. | |
 | **Description** | Write | String | The value assigned here will be set as the local computer description. | |
 | **Server** | Write | String | The Active Directory Domain Controller to use to join the domain | |
+| **Options** | Write | StringArray[] | Specifies advanced options for the Add-Computer join operation | `AccountCreate`, `Win9XUpgrade`, `UnsecuredJoin`, `PasswordPass`, `JoinWithNewName`, `JoinReadOnly`, `InstallInvoke` |
 | **CurrentOU** | Read | String | A read-only property that specifies the organizational unit that the computer account is currently in. | |
 
 ## Description
