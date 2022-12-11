@@ -7,6 +7,7 @@
 - [PendingReboot](PendingReboot)
 - [PowerPlan](PowerPlan)
 - [PowerShellExecutionPolicy](PowerShellExecutionPolicy)
+- [PSResourceRepository](PSResourceRepository)
 - [RemoteDesktopAdmin](RemoteDesktopAdmin)
 - [Running-Gulp-based-tests](Running-Gulp-based-tests)
 - [ScheduledTask](ScheduledTask)

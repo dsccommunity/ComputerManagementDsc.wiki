@@ -44,4 +44,264 @@ own resource files and want to register them with the event source,
 you must ensure the files have been copied to the computer via a
 DSC File resource definition or equivalent.
 
+## Examples
+
+### Example 1
+
+Sets the Application log to a maximum size of 4096MB,
+the log mode to circular, and ensure it is enabled.
+
+```powershell
+Configuration WindowsEventLog_SetLogSize_Config
+{
+    Import-DSCResource -ModuleName ComputerManagementDsc
+
+    Node localhost
+    {
+        WindowsEventLog Application
+        {
+            LogName            = 'Application'
+            IsEnabled          = $true
+            LogMode            = 'Circular'
+            MaximumSizeInBytes = 4096MB
+        }
+    }
+}
+```
+
+### Example 2
+
+Example script that registers MyEventSource as an event
+source with all resource files on the Application log.
+
+```powershell
+Configuration WindowsEventLog_RegisterEventSourceWithAllFiles_Config
+{
+    Import-DSCResource -ModuleName ComputerManagementDsc
+
+    Node localhost
+    {
+        File MyEventSourceCategoryDll
+        {
+            Ensure          = 'Present'
+            Type            = 'File'
+            SourcePath      = '\\PULLSERVER\Files\MyEventSource.Category.dll'
+            DestinationPath = 'C:\Windows\System32\MyEventSource.Category.dll'
+        }
+
+        File MyEventSourceMessageDll
+        {
+            Ensure          = 'Present'
+            Type            = 'File'
+            SourcePath      = '\\PULLSERVER\Files\MyEventSource.Message.dll'
+            DestinationPath = 'C:\Windows\System32\MyEventSource.Message.dll'
+        }
+
+        File MyEventSourceParameterDll
+        {
+            Ensure          = 'Present'
+            Type            = 'File'
+            SourcePath      = '\\PULLSERVER\Files\MyEventSource.Parameter.dll'
+            DestinationPath = 'C:\Windows\System32\MyEventSource.Parameter.dll'
+        }
+
+        WindowsEventLog Application
+        {
+            LogName               = 'Application'
+            RegisteredSource      = 'MyEventSource'
+            CategoryResourceFile  = 'C:\Windows\System32\MyEventSource.Category.dll'
+            MessageResourceFile   = 'C:\Windows\System32\MyEventSource.Messages.dll'
+            ParameterResourceFile = 'C:\Windows\System32\MyEventSource.Parameters.dll'
+            DependsOn             = '[File]MyEventSourceCategoryDll',
+                                    '[File]MyEventSourceMessageDll',
+                                    '[File]MyEventSourceParameterDll'
+        }
+    }
+}
+```
+
+### Example 3
+
+Example script that sets the MSPaint Admin event channel
+to log mode AutoBackup, a maximum size of 2048MB, log
+retention for 10 days, and ensure it is enabled.
+
+```powershell
+Configuration WindowsEventLog_SetLogMode_Config
+{
+    Import-DSCResource -ModuleName ComputerManagementDsc
+
+    Node localhost
+    {
+        WindowsEventLog MSPaintAdmin
+        {
+            LogName            = 'Microsoft-Windows-MSPaint/Admin'
+            IsEnabled          = $true
+            LogMode            = 'AutoBackup'
+            LogRetentionDays   = 10
+            MaximumSizeInBytes = 2048KB
+        }
+    }
+}
+```
+
+### Example 4
+
+Example script that sets the DSC Analytic log
+to size maximum size 4096MB, log mode to 'Retain' and
+ensures it is enabled.
+
+```powershell
+Configuration WindowsEventLog_EnableWindowsEventLog_Config
+{
+    Import-DSCResource -ModuleName ComputerManagementDsc
+
+    Node localhost
+    {
+        WindowsEventLog DscAnalytic
+        {
+            LogName            = 'Microsoft-Windows-Dsc/Analytic'
+            IsEnabled          = $true
+            LogMode            = 'Retain'
+            MaximumSizeInBytes = 4096MB
+            LogFilePath        = '%SystemRoot%\System32\Winevt\Logs\Microsoft-Windows-DSC%4Analytic.evtx'
+        }
+    }
+}
+```
+
+### Example 5
+
+Example script that disables the DSC Analytic log.
+
+```powershell
+Configuration WindowsEventLog_DisableWindowsEventLog_Config
+{
+    Import-DSCResource -ModuleName ComputerManagementDsc
+
+    Node localhost
+    {
+        WindowsEventLog DscAnalytic
+        {
+            LogName   = 'Microsoft-Windows-Dsc/Analytic'
+            IsEnabled = $false
+        }
+    }
+}
+```
+
+### Example 6
+
+Example script that reconfigures the security
+descriptor (DACL) of the Application log.
+
+```powershell
+Configuration WindowsEventLog_SetSecurityDescriptor_Config
+{
+    Import-DSCResource -ModuleName ComputerManagementDsc
+
+    Node localhost
+    {
+        WindowsEventLog Application
+        {
+            LogName            = 'Application'
+            SecurityDescriptor = 'O:BAG:SYD:(A;;0x7;;;BA)(A;;0x7;;;SO)(A;;0x3;;;IU)(A;;0x3;;;SU)(A;;0x3;;;S-1-5-3)(A;;0x3;;;S-1-5-33)(A;;0x1;;;S-1-5-32-573)'
+        }
+    }
+}
+```
+
+### Example 7
+
+Example script that prohibits guests from accessing
+the System event log.
+
+```powershell
+Configuration WindowsEventLog_RestrictGuestAccess_Config
+{
+    Import-DSCResource -ModuleName ComputerManagementDsc
+
+    Node localhost
+    {
+        WindowsEventLog System
+        {
+            LogName             = 'System'
+            RestrictGuestAccess = $true
+        }
+    }
+}
+```
+
+### Example 8
+
+Example script that allows guests to access
+the Application event log.
+
+```powershell
+Configuration WindowsEventLog_AllowGuestAccess_Config
+{
+    Import-DSCResource -ModuleName ComputerManagementDsc
+
+    Node localhost
+    {
+        WindowsEventLog System
+        {
+            LogName             = 'System'
+            RestrictGuestAccess = $false
+        }
+    }
+}
+```
+
+### Example 9
+
+Example script that registers MyEventSource as an event
+source on the Application log.
+
+```powershell
+Configuration WindowsEventLog_RegisterEventSource_Config
+{
+    Import-DSCResource -ModuleName ComputerManagementDsc
+
+    Node localhost
+    {
+        WindowsEventLog Application
+        {
+            LogName           = 'Application'
+            RegisteredSource  = 'MyEventSource'
+        }
+    }
+}
+```
+
+### Example 10
+
+Example script that registers MyEventSource as an event
+source with a message resource file on the Application log.
+
+```powershell
+Configuration WindowsEventLog_RegisterEventSourceWithMessageFile_Config
+{
+    Import-DSCResource -ModuleName ComputerManagementDsc
+
+    Node localhost
+    {
+        File MyEventSourceMessageDll
+        {
+            Ensure          = 'Present'
+            Type            = 'File'
+            SourcePath      = '\\PULLSERVER\Files\MyEventSource.dll'
+            DestinationPath = 'C:\Windows\System32\MyEventSource.dll'
+        }
+
+        WindowsEventLog Application
+        {
+            LogName             = 'Application'
+            RegisteredSource    = 'MyEventSource'
+            MessageResourceFile = 'C:\Windows\System32\MyEventSource.dll'
+            DependsOn           = '[File]MyEventSourceMessageDll'
+        }
+    }
+}
+```
 
