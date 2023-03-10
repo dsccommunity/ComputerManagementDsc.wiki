@@ -12,10 +12,11 @@
 | **PublishLocation** | Write | System.String | Specifies the URI of the publish location. For example, for NuGet-based repositories, the publish location is similar to http://someNuGetUrl.com/api/v2/Packages. | |
 | **ScriptPublishLocation** | Write | System.String | Specifies the URI for the script publish location. | |
 | **Proxy** | Write | System.String | Specifies the URI of the proxy to connect to this PSResourceRepository. | |
-| **ProxyCredential** | Write | pscredential | Specifies the Credential to connect to the PSResourceRepository proxy. | |
+| **ProxyCredential** | Write | PSCredential | Specifies the Credential to connect to the PSResourceRepository proxy. | |
 | **InstallationPolicy** | Write | System.String | Specifies the installation policy. Valid values are 'Trusted' or 'Untrusted'. The default value is 'Untrusted'. | `Untrusted`, `Trusted` |
 | **PackageManagementProvider** | Write | System.String | Specifies a OneGet package provider. Default value is 'NuGet'. | |
 | **Default** | Write | Nullable[System.Boolean] | Specifies whether to set the default properties for the default PSGallery PSRepository. Default may only be used in conjunction with a PSRepositoryResource named PSGallery. The properties SourceLocation, ScriptSourceLocation, PublishLocation, ScriptPublishLocation, Credential, and PackageManagementProvider may not be used in conjunction with Default. When the Default parameter is used, properties are not enforced when PSGallery properties are changed outside of Dsc. | |
+| **Reasons** | Read | CMReason[] | Returns the reason a property is not in desired state. | |
 
 ## Description
 
