@@ -10,7 +10,7 @@
 | **ActionExecutable** | Write | String | The path to the .exe for this task. | |
 | **ActionArguments** | Write | String | The arguments to pass the executable. | |
 | **ActionWorkingPath** | Write | String | The working path to specify for the executable. | |
-| **ScheduleType** | Write | String | When should the task be executed. | `Once`, `Daily`, `Weekly`, `AtStartup`, `AtLogOn`, `OnEvent` |
+| **ScheduleType** | Write | String | When should the task be executed. | `Once`, `Daily`, `Weekly`, `AtStartup`, `AtLogon`, `OnEvent` |
 | **RepeatInterval** | Write | String | How many units (minutes, hours, days) between each run of this task? | |
 | **StartTime** | Write | DateTime | The time of day this task should start at - defaults to 12:00 AM. Not valid for AtLogon and AtStartup tasks. | |
 | **SynchronizeAcrossTimeZone** | Write | Boolean | Enable the scheduled task option to synchronize across time zones. This is enabled by including the timezone offset in the scheduled task trigger. Defaults to false which does not include the timezone offset. | |
@@ -447,7 +447,7 @@ Configuration ScheduledTask_CreateScheduledTasksAtLogon_Config
             TaskName           = 'Test task Logon'
             TaskPath           = '\MyTasks'
             ActionExecutable   = 'C:\windows\system32\WindowsPowerShell\v1.0\powershell.exe'
-            ScheduleType       = 'AtLogOn'
+            ScheduleType       = 'AtLogon'
             RepeatInterval     = '00:15:00'
             RepetitionDuration = '08:00:00'
         }
