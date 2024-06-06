@@ -1,7 +1,8 @@
-# ComputerManagementDsc Module
- 
+﻿[Home](Home)
+
+### General
+
 - [Computer](Computer)
-- [Home](Home)
 - [IEEnhancedSecurityConfiguration](IEEnhancedSecurityConfiguration)
 - [OfflineDomainJoin](OfflineDomainJoin)
 - [PendingReboot](PendingReboot)
@@ -9,7 +10,6 @@
 - [PowerShellExecutionPolicy](PowerShellExecutionPolicy)
 - [PSResourceRepository](PSResourceRepository)
 - [RemoteDesktopAdmin](RemoteDesktopAdmin)
-- [Running-Gulp-based-tests](Running-Gulp-based-tests)
 - [ScheduledTask](ScheduledTask)
 - [SmbServerConfiguration](SmbServerConfiguration)
 - [SmbShare](SmbShare)
