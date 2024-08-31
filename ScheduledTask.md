@@ -49,6 +49,7 @@
 | **RunLevel** | Write | String | Specifies the level of user rights that Task Scheduler uses to run the tasks that are associated with the principal. Defaults to 'Limited'. | `Limited`, `Highest` |
 | **LogonType** | Write | String | Specifies the security logon method that Task Scheduler uses to run the tasks that are associated with the principal. | `Group`, `Interactive`, `InteractiveOrPassword`, `None`, `Password`, `S4U`, `ServiceAccount` |
 | **EventSubscription** | Write | String | Specifies the EventSubscription in XML. This can be easily generated using the Windows Eventlog Viewer. For the query schema please check: https://docs.microsoft.com/en-us/windows/desktop/WES/queryschema-schema. Can only be used in combination with ScheduleType OnEvent. | |
+| **EventValueQueries** | Write | MSFT_KeyValuePair[] | Specifies the EventValueQueries. Receives a hashtable where the key is a property value for an event and the value is an XPath event query. For more detailed syntax check: https://learn.microsoft.com/en-us/windows/win32/taskschd/eventtrigger-valuequeries. | |
 | **Delay** | Write | String | Specifies a delay to the start of the trigger. The delay is a static delay before the task is executed. Can only be used in combination with ScheduleType OnEvent. | |
 
 ## Description
@@ -231,8 +232,13 @@ Configuration ScheduledTask_CreateScheduledTasksOnEvent_Config
             Ensure = 'Present'
             ScheduleType = 'OnEvent'
             ActionExecutable = 'C:\windows\system32\WindowsPowerShell\v1.0\powershell.exe'
-            ActionArguments = '-Command Set-Content -Path c:\temp\seeme.txt -Value ''Worked!'''
+            ActionArguments = '-Command Set-Content -Path c:\temp\seeme.txt -Value ''$(Service) $(DependsOnService) $(ErrorCode) Worked!'''
             EventSubscription = '<QueryList><Query Id="0" Path="System"><Select Path="System">*[System[Provider[@Name=''Service Control Manager''] and (Level=2) and (EventID=7001)]]</Select></Query></QueryList>'
+            EventValueQueries = @{
+                "Service" = "Event/EventData/Data[@Name='param1']"
+                "DependsOnService" = "Event/EventData/Data[@Name='param2']"
+                "ErrorCode" = "Event/EventData/Data[@Name='param3']"
+            }
             Delay = '00:00:30'
         }
     }
