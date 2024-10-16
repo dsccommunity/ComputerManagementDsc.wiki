@@ -10,9 +10,9 @@
 | **ActionExecutable** | Write | String | The path to the .exe for this task. | |
 | **ActionArguments** | Write | String | The arguments to pass the executable. | |
 | **ActionWorkingPath** | Write | String | The working path to specify for the executable. | |
-| **ScheduleType** | Write | String | When should the task be executed. | `Once`, `Daily`, `Weekly`, `AtStartup`, `AtLogon`, `OnEvent` |
+| **ScheduleType** | Write | String | When should the task be executed. | `Once`, `Daily`, `Weekly`, `AtStartup`, `AtLogon`, `OnIdle`, `OnEvent`, `AtCreation`, `OnSessionState` |
 | **RepeatInterval** | Write | String | How many units (minutes, hours, days) between each run of this task? | |
-| **StartTime** | Write | DateTime | The time of day this task should start at - defaults to 12:00 AM. Not valid for AtLogon and AtStartup tasks. | |
+| **StartTime** | Write | DateTime | The time of day this task should start at, or activate on - defaults to 12:00 AM. | |
 | **SynchronizeAcrossTimeZone** | Write | Boolean | Enable the scheduled task option to synchronize across time zones. This is enabled by including the timezone offset in the scheduled task trigger. Defaults to false which does not include the timezone offset. | |
 | **Ensure** | Write | String | Present if the task should exist, Absent if it should be removed. | `Present`, `Absent` |
 | **Enable** | Write | Boolean | True if the task should be enabled, false if it should be disabled. | |
@@ -20,11 +20,13 @@
 | **ExecuteAsCredential** | Write | PSCredential | The credential this task should execute as. If not specified defaults to running as the local system account. | |
 | **ExecuteAsGMSA** | Write | String | The gMSA (Group Managed Service Account) this task should execute as. Cannot be used in combination with ExecuteAsCredential or BuiltInAccount. | |
 | **DaysInterval** | Write | UInt32 | Specifies the interval between the days in the schedule. An interval of 1 produces a daily schedule. An interval of 2 produces an every-other day schedule. | |
-| **RandomDelay** | Write | String | Specifies a random amount of time to delay the start time of the trigger. The delay time is a random time between the time the task triggers and the time that you specify in this setting. | |
+| **RandomDelay** | Write | String | Specifies a random amount of time to delay the start time of the trigger. The delay time is a random time between the time the task triggers and the time that you specify in this setting. Can only be used in combination with ScheduleType Once, Daily and Weekly. | |
 | **RepetitionDuration** | Write | String | Specifies how long the repetition pattern repeats after the task starts. May be set to `Indefinitely` to specify an indefinite duration. | |
+| **StopAtDurationEnd** | Write | Boolean | Indicates that Task Scheduler stops all running tasks at the end of the repetition duration. Defaults to $false. | |
+| **TriggerExecutionTimeLimit** | Write | String | Specifies the amount of time for the trigger that Task Scheduler is allowed to complete the task. | |
 | **DaysOfWeek** | Write | StringArray[] | Specifies an array of the days of the week on which Task Scheduler runs the task. | |
 | **WeeksInterval** | Write | UInt32 | Specifies the interval between the weeks in the schedule. An interval of 1 produces a weekly schedule. An interval of 2 produces an every-other week schedule. | |
-| **User** | Write | String | Specifies the identifier of the user for a trigger that starts a task when a user logs on. | |
+| **User** | Write | String | Specifies the identifier of a user that will trigger the task to start. Can only be used in combination with ScheduleType AtLogon and OnSessionState. | |
 | **DisallowDemandStart** | Write | Boolean | Indicates whether the task is prohibited to run on demand or not. Defaults to $false. | |
 | **DisallowHardTerminate** | Write | Boolean | Indicates whether the task is prohibited to be terminated or not. Defaults to $false. | |
 | **Compatibility** | Write | String | The task compatibility level. Defaults to Vista. | `AT`, `V1`, `Vista`, `Win7`, `Win8` |
@@ -50,7 +52,8 @@
 | **LogonType** | Write | String | Specifies the security logon method that Task Scheduler uses to run the tasks that are associated with the principal. | `Group`, `Interactive`, `InteractiveOrPassword`, `None`, `Password`, `S4U`, `ServiceAccount` |
 | **EventSubscription** | Write | String | Specifies the EventSubscription in XML. This can be easily generated using the Windows Eventlog Viewer. For the query schema please check: https://docs.microsoft.com/en-us/windows/desktop/WES/queryschema-schema. Can only be used in combination with ScheduleType OnEvent. | |
 | **EventValueQueries** | Write | MSFT_KeyValuePair[] | Specifies the EventValueQueries. Receives a hashtable where the key is a property value for an event and the value is an XPath event query. For more detailed syntax check: https://learn.microsoft.com/en-us/windows/win32/taskschd/eventtrigger-valuequeries. | |
-| **Delay** | Write | String | Specifies a delay to the start of the trigger. The delay is a static delay before the task is executed. Can only be used in combination with ScheduleType OnEvent. | |
+| **Delay** | Write | String | Specifies a delay to the start of the trigger. The delay is a static delay before the task is executed. Can only be used in combination with ScheduleType AtLogon, AtStartup, OnEvent, AtCreation and OnSessionState. | |
+| **StateChange** | Write | String | Specifies the kind of session state change that would trigger a task launch. Can only be used in combination with ScheduleType OnSessionState. | `OnConnectionFromLocalComputer`, `OnDisconnectFromLocalComputer`, `OnConnectionFromRemoteComputer`, `OnDisconnectFromRemoteComputer`, `OnWorkstationLock`, `OnWorkstationUnlock` |
 
 ## Description
 
@@ -100,7 +103,7 @@ This example creates a scheduled task called 'Test task Once' in the folder
 task folder 'MyTasks' that starts a new powershell process once at 00:00 repeating
 every 15 minutes for 8 hours. The task is delayed by a random amount up to 1 hour
 each time. The task will run even if the previous task is still running and it
-will prevent hard termintaing of the previously running task instance. The task
+will prevent hard terminating of the previously running task instance. The task
 execution will have no time limit.
 
 ```powershell
@@ -217,7 +220,7 @@ This example creates a scheduled task called 'TriggerOnServiceFailures' in the f
 root folder. The task is delayed by exactly 30 seconds each time. The task will run when
 an error event 7001 of source Service Control Manager is generated in the system log.
 When a service crashes, it waits for 30 seconds and then starts a new PowerShell instance,
-in which the file c:\temp\seeme.txt get's created with the value 'Worked!'
+in which the file c:\temp\seeme.txt gets created with the value 'Worked!'
 
 ```powershell
 Configuration ScheduledTask_CreateScheduledTasksOnEvent_Config
@@ -284,7 +287,7 @@ Configuration ScheduledTask_RunPowerShellTaskOnceAsGroupManagedServiceAccount_Co
 ### Example 7
 
 This example creates a scheduled task called 'Test task sync across time zone enabled'
-in the folder 'MyTasks' that starts a new powershell process once 2018-10-01 01:00
+in the folder 'MyTasks' that starts a new powershell process once at 2018-10-01 01:00.
 The task will have the option Synchronize across time zone enabled.
 
 ```powershell
@@ -344,6 +347,93 @@ Configuration ScheduledTask_CreateScheduledTasksAsBuiltInServiceAccount_Config
 
 ### Example 9
 
+This example creates a scheduled task called 'Test task Idle' in the folder
+task folder 'MyTasks' that starts a new powershell process when the computer
+is idle. The computer must be idle for 10 minutes and Task Scheduler waits
+1 hour for the idle condition to occur. Task Scheduler should stop the task if
+the computer ceases to be idle, and restarts the tasks if the idle state resumes.
+
+```powershell
+Configuration ScheduledTask_CreateScheduledTasksOnIdle_Config
+{
+    Import-DscResource -ModuleName ComputerManagementDsc
+
+    Node localhost
+    {
+        ScheduledTask ScheduledTaskOnIdleAdd
+        {
+            TaskName = 'Test task Idle'
+            TaskPath = '\MyTasks'
+            Ensure = 'Present'
+            ScheduleType = 'OnIdle'
+            ActionExecutable = 'C:\windows\system32\WindowsPowerShell\v1.0\powershell.exe'
+            IdleDuration = '00:10:00'
+            IdleWaitTimeout = '01:00:00'
+            DontStopOnIdleEnd = $false
+            RestartOnIdle = $true
+        }
+    }
+}
+```
+
+### Example 10
+
+This example creates a scheduled task called 'Test task Creation Modification' in
+the folder task folder 'MyTasks' that starts a new powershell process when the task
+is created or modified. The initial task trigger will be delayed for 10 minutes.
+
+```powershell
+Configuration ScheduledTask_CreateScheduledTasksAtCreation_Config
+{
+    Import-DscResource -ModuleName ComputerManagementDsc
+
+    Node localhost
+    {
+        ScheduledTask ScheduledTaskAtCreationAdd
+        {
+            TaskName = 'Test task Creation Modification'
+            TaskPath = '\MyTasks'
+            Ensure = 'Present'
+            ScheduleType = 'AtCreation'
+            ActionExecutable = 'C:\windows\system32\WindowsPowerShell\v1.0\powershell.exe'
+            Delay = '00:10:00'
+        }
+    }
+}
+```
+
+### Example 11
+
+This example creates a scheduled task called 'Test task Session State' in
+the folder task folder 'MyTasks' that starts a new powershell process when the
+session state changes. The task triggers only on connection by the specific user
+'Domain\UserName' to the local computer. The initial task trigger will be delayed
+for 10 minutes.
+
+```powershell
+Configuration ScheduledTask_CreateScheduledTasksOnSessionState_Config
+{
+    Import-DscResource -ModuleName ComputerManagementDsc
+
+    Node localhost
+    {
+        ScheduledTask ScheduledTaskOnSessionStateAdd
+        {
+            TaskName = 'Test task Session State'
+            TaskPath = '\MyTasks'
+            Ensure = 'Present'
+            ScheduleType = 'OnSessionState'
+            ActionExecutable = 'C:\windows\system32\WindowsPowerShell\v1.0\powershell.exe'
+            User = 'Domain\UserName'
+            StateChange = 'OnConnectionFromLocalComputer'
+            Delay = '00:10:00'
+        }
+    }
+}
+```
+
+### Example 12
+
 This example creates a scheduled task called 'Test task Daily' in the folder
 task folder 'MyTasks' that starts a new powershell process every day at 00:00 repeating
 every 15 minutes for 8 hours. If the task fails it will be restarted after 5 minutes
@@ -375,7 +465,7 @@ Configuration ScheduledTask_CreateScheduledTaskDaily_Config
 }
 ```
 
-### Example 10
+### Example 13
 
 This example creates a scheduled task called 'Test task Daily Indefinitely' in the folder
 task folder 'MyTasks' that starts a new powershell process every day at 00:00 repeating
@@ -402,7 +492,7 @@ Configuration ScheduledTask_CreateScheduledTasksDailyIndefinitely_Config
 }
 ```
 
-### Example 11
+### Example 14
 
 This example creates a scheduled task called 'Test task Weekly' in the folder
 task folder 'MyTasks' that starts a new powershell process every week on
@@ -435,11 +525,13 @@ Configuration ScheduledTask_CreateScheduledTasksWeekly_Config
 }
 ```
 
-### Example 12
+### Example 15
 
 This example creates a scheduled task called 'Test task Logon' in the folder
-task folder 'MyTasks' that starts a new powershell process when the machine
-is logged on repeating every 15 minutes for 8 hours.
+task folder 'MyTasks' that starts a new powershell process when the specific
+user 'Domain\UserName' logs on, activating at 2018-10-01 01:00 and repeating every
+15 minutes for 8 hours. All running tasks will be stopped at the end of the
+repetition duration. The initial task trigger will be delayed for 15 minutes.
 
 ```powershell
 Configuration ScheduledTask_CreateScheduledTasksAtLogon_Config
@@ -454,18 +546,23 @@ Configuration ScheduledTask_CreateScheduledTasksAtLogon_Config
             TaskPath           = '\MyTasks'
             ActionExecutable   = 'C:\windows\system32\WindowsPowerShell\v1.0\powershell.exe'
             ScheduleType       = 'AtLogon'
+            StartTime          = '2018-10-01T01:00:00'
             RepeatInterval     = '00:15:00'
             RepetitionDuration = '08:00:00'
+            StopAtDurationEnd  = $true
+            User               = 'Domain\UserName'
+            Delay              = '00:15:00'
         }
     }
 }
 ```
 
-### Example 13
+### Example 16
 
 This example creates a scheduled task called 'Test task Startup' in the folder
 task folder 'MyTasks' that starts a new powershell process when the machine
-is started up repeating every 15 minutes for 8 hours.
+is started up repeating every 15 minutes for 8 hours. The initial task trigger
+will be delayed for 15 minutes.
 
 ```powershell
 Configuration ScheduledTask_CreateScheduledTasksAtStartup_Config
@@ -482,16 +579,18 @@ Configuration ScheduledTask_CreateScheduledTasksAtStartup_Config
             ScheduleType       = 'AtStartup'
             RepeatInterval     = '00:15:00'
             RepetitionDuration = '08:00:00'
+            Delay              = '00:15:00'
         }
     }
 }
 ```
 
-### Example 14
+### Example 17
 
 This example will create a scheduled task that will call PowerShell.exe every 15
 minutes for 4 days to run a script saved locally. The task will start immediately.
-The script will be called as the local system account.
+The script will be called as the local system account. All running tasks will be
+stopped at the end of the repetition duration.
 
 ```powershell
 Configuration ScheduledTask_RunPowerShellTaskEvery15Minutes_Config
@@ -508,16 +607,18 @@ Configuration ScheduledTask_RunPowerShellTaskEvery15Minutes_Config
           ScheduleType       = 'Once'
           RepeatInterval     = '00:15:00'
           RepetitionDuration = '4.00:00:00'
+          StopAtDurationEnd  = $true
         }
     }
 }
 ```
 
-### Example 15
+### Example 18
 
 This example will create a scheduled task that will call PowerShell.exe every 15
 minutes indefinitely to run a script saved locally. The task will start immediately.
-The script will be called as the local system account.
+The script will be called as the local system account. The execution time limit on
+the task trigger is set to 15 minutes.
 
 ```powershell
 Configuration ScheduledTask_RunPowerShellTaskEvery15MinutesIndefinitely_Config
@@ -528,18 +629,19 @@ Configuration ScheduledTask_RunPowerShellTaskEvery15MinutesIndefinitely_Config
     {
         ScheduledTask MaintenanceScriptExample
         {
-          TaskName           = "Custom maintenance tasks"
-          ActionExecutable   = "C:\windows\system32\WindowsPowerShell\v1.0\powershell.exe"
-          ActionArguments    = "-File `"C:\scripts\my custom script.ps1`""
-          ScheduleType       = 'Once'
-          RepeatInterval     = '00:15:00'
-          RepetitionDuration = 'Indefinitely'
+          TaskName                  = "Custom maintenance tasks"
+          ActionExecutable          = "C:\windows\system32\WindowsPowerShell\v1.0\powershell.exe"
+          ActionArguments           = "-File `"C:\scripts\my custom script.ps1`""
+          ScheduleType              = 'Once'
+          RepeatInterval            = '00:15:00'
+          RepetitionDuration        = 'Indefinitely'
+          TriggerExecutionTimeLimit = '00:15:00'
         }
     }
 }
 ```
 
-### Example 16
+### Example 19
 
 This example creates a scheduled task called 'Test task Run As Highest Privilege'
 in the folder task folder 'MyTasks' that starts a new powershell process once.
