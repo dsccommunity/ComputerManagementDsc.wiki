@@ -14,6 +14,8 @@
 - [SmbServerConfiguration](SmbServerConfiguration)
 - [SmbShare](SmbShare)
 - [SystemLocale](SystemLocale)
+- [SystemProtection](SystemProtection)
+- [SystemRestorePoint](SystemRestorePoint)
 - [TimeZone](TimeZone)
 - [UserAccountControl](UserAccountControl)
 - [VirtualMemory](VirtualMemory)
