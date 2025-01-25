@@ -1,6 +1,6 @@
 # Welcome to the ComputerManagementDsc wiki
 
-<sup>*ComputerManagementDsc v10.0.0-preview0004*</sup>
+<sup>*ComputerManagementDsc v10.0.0-preview0005*</sup>
 
 Here you will find all the information you need to make use of the ComputerManagementDsc
 DSC resources, including details of the resources that are available, current
