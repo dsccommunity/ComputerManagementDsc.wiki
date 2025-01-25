@@ -12,7 +12,7 @@
 | **ActionWorkingPath** | Write | String | The working path to specify for the executable. | |
 | **ScheduleType** | Write | String | When should the task be executed. | `Once`, `Daily`, `Weekly`, `AtStartup`, `AtLogon`, `OnIdle`, `OnEvent`, `AtCreation`, `OnSessionState` |
 | **RepeatInterval** | Write | String | How many units (minutes, hours, days) between each run of this task? | |
-| **StartTime** | Write | DateTime | The time of day this task should start at, or activate on - defaults to 12:00 AM. | |
+| **StartTime** | Write | String | The date and time of day this task should start at, or activate on, represented as a string for local conversion to DateTime format - defaults to 1st January 1980 at 12:00 AM. | |
 | **SynchronizeAcrossTimeZone** | Write | Boolean | Enable the scheduled task option to synchronize across time zones. This is enabled by including the timezone offset in the scheduled task trigger. Defaults to false which does not include the timezone offset. | |
 | **Ensure** | Write | String | Present if the task should exist, Absent if it should be removed. | `Present`, `Absent` |
 | **Enable** | Write | Boolean | True if the task should be enabled, false if it should be disabled. | |
@@ -62,6 +62,14 @@ on the local computer. It can also be used to delete or disable built-in
 scheduled tasks.
 
 ## Known Issues
+
+When creating a scheduled task with a StartTime, you should always specify both
+a date and a time, with the SortableDateTimePattern format (e.g. 1980-01-01T00:00:00).
+Not providing a date may result in 'flip flopping' if the remote server enters daylight
+savings time. The date and time specified will be set based on the time zone that has been
+configured on the device. If you want to synchronize a scheduled task across timezones,
+use the SynchronizeAcrossTimeZone parameter, and specify the timezone offset that is needed
+(e.g. 1980-01-01T00:00:00-08:00).
 
 One of the values needed for the `MultipleInstances` parameter is missing from the
 `Microsoft.PowerShell.Cmdletization.GeneratedTypes.ScheduledTask.MultipleInstancesEnum`
@@ -287,8 +295,8 @@ Configuration ScheduledTask_RunPowerShellTaskOnceAsGroupManagedServiceAccount_Co
 ### Example 7
 
 This example creates a scheduled task called 'Test task sync across time zone enabled'
-in the folder 'MyTasks' that starts a new powershell process once at 2018-10-01 01:00.
-The task will have the option Synchronize across time zone enabled.
+in the folder 'MyTasks' that starts a new powershell process once at 2018-10-01 01:00
+in the -08:00 timezone. The task will have the option Synchronize across time zone enabled.
 
 ```powershell
 Configuration ScheduledTask_CreateScheduledTaskOnceSynchronizeAcrossTimeZoneEnabled_Config
@@ -303,7 +311,7 @@ Configuration ScheduledTask_CreateScheduledTaskOnceSynchronizeAcrossTimeZoneEnab
             TaskPath                  = '\MyTasks\'
             ActionExecutable          = 'C:\windows\system32\WindowsPowerShell\v1.0\powershell.exe'
             ScheduleType              = 'Once'
-            StartTime                 = '2018-10-01T01:00:00'
+            StartTime                 = '2018-10-01T01:00:00-08:00'
             SynchronizeAcrossTimeZone = $true
             ActionWorkingPath         = (Get-Location).Path
             Enable                    = $true
