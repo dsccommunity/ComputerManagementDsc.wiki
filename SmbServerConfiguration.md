@@ -1,5 +1,3 @@
-# SmbServerConfiguration
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
@@ -20,9 +18,9 @@
 | **EnableLeasing** | Write | Boolean | Specifies whether leasing is disabled. | |
 | **EnableMultiChannel** | Write | Boolean | Specifies whether multi-channel is disabled. | |
 | **EnableOplocks** | Write | Boolean | Specifies whether the opportunistic locks are enabled. | |
+| **EnableSecuritySignature** | Write | Boolean | Specifies whether the security signature is enabled. | |
 | **EnableSMB1Protocol** | Write | Boolean | Specifies whether the SMB1 protocol is enabled. | |
 | **EnableSMB2Protocol** | Write | Boolean | Specifies whether the SMB2 protocol is enabled. | |
-| **EnableSecuritySignature** | Write | Boolean | Specifies whether the security signature is enabled. | |
 | **EnableStrictNameChecking** | Write | Boolean | Specifies whether the server should perform strict name checking on incoming connects. | |
 | **EncryptData** | Write | Boolean | Specifies whether the sessions established on this server are encrypted. | |
 | **IrpStackSize** | Write | UInt32 | Specifies the default IRP stack size. | |
@@ -140,4 +138,6 @@ Configuration SmbServerConfiguration_DisableSmb1_Config
     }
 }
 ```
+
+
 

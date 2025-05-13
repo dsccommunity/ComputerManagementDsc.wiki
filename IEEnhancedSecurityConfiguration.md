@@ -1,5 +1,3 @@
-# IEEnhancedSecurityConfiguration
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
@@ -56,4 +54,6 @@ Configuration IEEnhancedSecurityConfiguration_DisableForUsers_Config
     }
 }
 ```
+
+
 

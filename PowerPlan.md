@@ -1,5 +1,3 @@
-# PowerPlan
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
@@ -33,4 +31,6 @@ Configuration PowerPlan_SetPowerPlan_Config
     }
 }
 ```
+
+
 

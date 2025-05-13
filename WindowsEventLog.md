@@ -1,21 +1,19 @@
-# WindowsEventLog
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **LogName** | Key | String | Specifies the name of a valid event log | |
-| **IsEnabled** | Write | Boolean | Specifies whether the specified event log should be enabled or disabled | |
-| **MaximumSizeInBytes** | Write | SInt64 | Specifies the maximum size in bytes for the specified event log | |
-| **LogMode** | Write | String | Specifies the log mode for the specified event log | `AutoBackup`, `Circular`, `Retain` |
-| **SecurityDescriptor** | Write | String | Specifies the SDDL for the specified event log | |
-| **LogFilePath** | Write | String | Specifies the file name and path for the specified event log | |
-| **LogRetentionDays** | Write | SInt32 | Specifies the number of days to retain events when the log mode is AutoBackup | |
-| **RegisteredSource** | Write | String | Specifies the name of an event source to register for the specified event log | |
 | **CategoryResourceFile** | Write | String | Specifies the category resource file for the event source | |
+| **IsEnabled** | Write | Boolean | Specifies whether the specified event log should be enabled or disabled | |
+| **LogFilePath** | Write | String | Specifies the file name and path for the specified event log | |
+| **LogMode** | Write | String | Specifies the log mode for the specified event log | `AutoBackup`, `Circular`, `Retain` |
+| **LogRetentionDays** | Write | SInt32 | Specifies the number of days to retain events when the log mode is AutoBackup | |
+| **MaximumSizeInBytes** | Write | SInt64 | Specifies the maximum size in bytes for the specified event log | |
 | **MessageResourceFile** | Write | String | Specifies the message resource file for the event source | |
 | **ParameterResourceFile** | Write | String | Specifies the parameter resource file for the event source | |
+| **RegisteredSource** | Write | String | Specifies the name of an event source to register for the specified event log | |
 | **RestrictGuestAccess** | Write | Boolean | Specifies whether to allow guests to have access to the specified event log | |
+| **SecurityDescriptor** | Write | String | Specifies the SDDL for the specified event log | |
 
 ## Description
 
@@ -304,4 +302,6 @@ Configuration WindowsEventLog_RegisterEventSourceWithMessageFile_Config
     }
 }
 ```
+
+
 

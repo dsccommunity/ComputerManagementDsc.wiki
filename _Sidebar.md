@@ -1,6 +1,6 @@
 ﻿[Home](Home)
 
-### General
+### Resources
 
 - [Computer](Computer)
 - [IEEnhancedSecurityConfiguration](IEEnhancedSecurityConfiguration)

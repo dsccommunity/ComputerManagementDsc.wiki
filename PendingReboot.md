@@ -1,21 +1,19 @@
-# PendingReboot
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **Name** | Key | String | Specifies the name of this pending reboot check. | |
-| **SkipComponentBasedServicing** | Write | Boolean | Specifies whether to skip reboots triggered by the Component-Based Servicing component. | |
-| **ComponentBasedServicing** | Read | Boolean | A value indicating whether the Component-Based Servicing component requested a reboot. | |
-| **SkipWindowsUpdate** | Write | Boolean | Specifies whether to skip reboots triggered by Windows Update. | |
-| **WindowsUpdate** | Read | Boolean | A value indicating whether Windows Update requested a reboot. | |
-| **SkipPendingFileRename** | Write | Boolean | Specifies whether to skip pending file rename reboots. | |
-| **PendingFileRename** | Read | Boolean | A value indicating whether a pending file rename triggered a reboot. | |
-| **SkipPendingComputerRename** | Write | Boolean | Specifies whether to skip reboots triggered by a pending computer rename. | |
-| **PendingComputerRename** | Read | Boolean | A value indicating whether a pending computer rename triggered a reboot. | |
 | **SkipCcmClientSDK** | Write | Boolean | Specifies whether to skip reboots triggered by the ConfigMgr client. Defaults to True. | |
+| **SkipComponentBasedServicing** | Write | Boolean | Specifies whether to skip reboots triggered by the Component-Based Servicing component. | |
+| **SkipPendingComputerRename** | Write | Boolean | Specifies whether to skip reboots triggered by a pending computer rename. | |
+| **SkipPendingFileRename** | Write | Boolean | Specifies whether to skip pending file rename reboots. | |
+| **SkipWindowsUpdate** | Write | Boolean | Specifies whether to skip reboots triggered by Windows Update. | |
 | **CcmClientSDK** | Read | Boolean | A value indicating whether the ConfigMgr client triggered a reboot. | |
+| **ComponentBasedServicing** | Read | Boolean | A value indicating whether the Component-Based Servicing component requested a reboot. | |
+| **PendingComputerRename** | Read | Boolean | A value indicating whether a pending computer rename triggered a reboot. | |
+| **PendingFileRename** | Read | Boolean | A value indicating whether a pending file rename triggered a reboot. | |
 | **RebootRequired** | Read | Boolean | A value indicating whether the node requires a reboot. | |
+| **WindowsUpdate** | Read | Boolean | A value indicating whether Windows Update requested a reboot. | |
 
 ## Description
 
@@ -104,4 +102,6 @@ Configuration PendingReboot_ConfigMgrReboot_Config
     }
 }
 ```
+
+
 

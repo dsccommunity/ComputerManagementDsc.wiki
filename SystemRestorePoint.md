@@ -1,11 +1,9 @@
-# SystemRestorePoint
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Ensure** | Required | String | Indicates that the computer restore is enabled or is disabled. | `Present`, `Absent` |
 | **Description** | Key | String | Specifies a descriptive name for the restore point. | |
+| **Ensure** | Required | String | Indicates that the computer restore is enabled or is disabled. | `Present`, `Absent` |
 | **RestorePointType** | Write | String | Specifies the restore point type. Defaults to APPLICATION_INSTALL. | `APPLICATION_INSTALL`, `APPLICATION_UNINSTALL`, `DEVICE_DRIVER_INSTALL`, `MODIFY_SETTINGS`, `CANCELLED_OPERATION` |
 
 ## Description
@@ -61,4 +59,6 @@ Configuration SystemRestorePoint_DeleteApplicationInstalls_Config
     }
 }
 ```
+
+
 

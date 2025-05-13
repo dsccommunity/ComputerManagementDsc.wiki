@@ -1,5 +1,3 @@
-# RemoteDesktopAdmin
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
@@ -37,4 +35,6 @@ Configuration RemoteDesktopAdmin_SetSecureRemoteDesktopAdmin_Config
     }
 }
 ```
+
+
 

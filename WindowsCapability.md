@@ -1,5 +1,3 @@
-# WindowsCapability
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
@@ -110,4 +108,6 @@ Configuration WindowsCapability_AddWindowsCapabilitywithLogLevelLogPathandSource
     }
 }
 ```
+
+
 

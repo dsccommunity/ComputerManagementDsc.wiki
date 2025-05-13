@@ -1,11 +1,9 @@
-# SystemProtection
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Ensure** | Required | String | Indicates that the computer restore is enabled or is disabled. | `Present`, `Absent` |
 | **DriveLetter** | Key | String | Specifies the drive letter to enable or disable protection on. | |
+| **Ensure** | Required | String | Indicates that the computer restore is enabled or is disabled. | `Present`, `Absent` |
 | **DiskUsage** | Write | SInt32 | Specifies the maximum disk space to use for protection as a percentage. | |
 | **Force** | Write | Boolean | Forces desired state to be applied regardless of data loss. Defaults to False. | |
 
@@ -150,4 +148,6 @@ Configuration SystemProtection_MultiDrive_Config
     }
 }
 ```
+
+
 

@@ -1,59 +1,57 @@
-# ScheduledTask
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **TaskName** | Key | String | The name of the task. | |
-| **TaskPath** | Write | String | The path to the task - defaults to the root directory. | |
-| **Description** | Write | String | The task description. | |
-| **ActionExecutable** | Write | String | The path to the .exe for this task. | |
 | **ActionArguments** | Write | String | The arguments to pass the executable. | |
+| **ActionExecutable** | Write | String | The path to the .exe for this task. | |
 | **ActionWorkingPath** | Write | String | The working path to specify for the executable. | |
-| **ScheduleType** | Write | String | When should the task be executed. | `Once`, `Daily`, `Weekly`, `AtStartup`, `AtLogon`, `OnIdle`, `OnEvent`, `AtCreation`, `OnSessionState` |
-| **RepeatInterval** | Write | String | How many units (minutes, hours, days) between each run of this task? | |
-| **StartTime** | Write | String | The date and time of day this task should start at, or activate on, represented as a string for local conversion to DateTime format - defaults to 1st January 1980 at 12:00 AM. | |
-| **SynchronizeAcrossTimeZone** | Write | Boolean | Enable the scheduled task option to synchronize across time zones. This is enabled by including the timezone offset in the scheduled task trigger. Defaults to false which does not include the timezone offset. | |
-| **Ensure** | Write | String | Present if the task should exist, Absent if it should be removed. | `Present`, `Absent` |
-| **Enable** | Write | Boolean | True if the task should be enabled, false if it should be disabled. | |
+| **AllowStartIfOnBatteries** | Write | Boolean | Indicates whether the task should start if the machine is on batteries or not. Defaults to $false. | |
 | **BuiltInAccount** | Write | String | Run the task as one of the built in service accounts. When set ExecuteAsCredential will be ignored and LogonType will be set to 'ServiceAccount'. | `SYSTEM`, `LOCAL SERVICE`, `NETWORK SERVICE` |
-| **ExecuteAsCredential** | Write | PSCredential | The credential this task should execute as. If not specified defaults to running as the local system account. | |
-| **ExecuteAsGMSA** | Write | String | The gMSA (Group Managed Service Account) this task should execute as. Cannot be used in combination with ExecuteAsCredential or BuiltInAccount. | |
+| **Compatibility** | Write | String | The task compatibility level. Defaults to Vista. | `AT`, `V1`, `Vista`, `Win7`, `Win8` |
 | **DaysInterval** | Write | UInt32 | Specifies the interval between the days in the schedule. An interval of 1 produces a daily schedule. An interval of 2 produces an every-other day schedule. Can only be used in combination with ScheduleType Daily. | |
-| **RandomDelay** | Write | String | Specifies a random amount of time to delay the start time of the trigger. The delay time is a random time between the time the task triggers and the time that you specify in this setting. Can only be used in combination with ScheduleType Once, Daily and Weekly. | |
-| **RepetitionDuration** | Write | String | Specifies how long the repetition pattern repeats after the task starts. May be set to `Indefinitely` to specify an indefinite duration. | |
-| **StopAtDurationEnd** | Write | Boolean | Indicates that Task Scheduler stops all running tasks at the end of the repetition duration. Defaults to $false. | |
-| **TriggerExecutionTimeLimit** | Write | String | Specifies the amount of time for the trigger that Task Scheduler is allowed to complete the task. | |
 | **DaysOfWeek** | Write | StringArray[] | Specifies an array of the days of the week on which Task Scheduler runs the task. Can only be used in combination with ScheduleType Weekly. | |
-| **WeeksInterval** | Write | UInt32 | Specifies the interval between the weeks in the schedule. An interval of 1 produces a weekly schedule. An interval of 2 produces an every-other week schedule. Can only be used in combination with ScheduleType Weekly. | |
-| **User** | Write | String | Specifies the identifier of a user that will trigger the task to start. Can only be used in combination with ScheduleType AtLogon and OnSessionState. | |
+| **Delay** | Write | String | Specifies a delay to the start of the trigger. The delay is a static delay before the task is executed. Can only be used in combination with ScheduleType AtLogon, AtStartup, OnEvent, AtCreation and OnSessionState. | |
+| **Description** | Write | String | The task description. | |
 | **DisallowDemandStart** | Write | Boolean | Indicates whether the task is prohibited to run on demand or not. Defaults to $false. | |
 | **DisallowHardTerminate** | Write | Boolean | Indicates whether the task is prohibited to be terminated or not. Defaults to $false. | |
-| **Compatibility** | Write | String | The task compatibility level. Defaults to Vista. | `AT`, `V1`, `Vista`, `Win7`, `Win8` |
-| **AllowStartIfOnBatteries** | Write | Boolean | Indicates whether the task should start if the machine is on batteries or not. Defaults to $false. | |
-| **Hidden** | Write | Boolean | Indicates that the task is hidden in the Task Scheduler UI. | |
-| **RunOnlyIfIdle** | Write | Boolean | Indicates that Task Scheduler runs the task only when the computer is idle. | |
-| **IdleWaitTimeout** | Write | String | Specifies the amount of time that Task Scheduler waits for an idle condition to occur. | |
-| **NetworkName** | Write | String | Specifies the name of a network profile that Task Scheduler uses to determine if the task can run. The Task Scheduler UI uses this setting for display purposes. Specify a network name if you specify the RunOnlyIfNetworkAvailable parameter. | |
 | **DisallowStartOnRemoteAppSession** | Write | Boolean | Indicates that the task does not start if the task is triggered to run in a Remote Applications Integrated Locally (RAIL) session. | |
-| **StartWhenAvailable** | Write | Boolean | Indicates that Task Scheduler can start the task at any time after its scheduled time has passed. | |
 | **DontStopIfGoingOnBatteries** | Write | Boolean | Indicates that the task does not stop if the computer switches to battery power. | |
-| **WakeToRun** | Write | Boolean | Indicates that Task Scheduler wakes the computer before it runs the task. | |
-| **IdleDuration** | Write | String | Specifies the amount of time that the computer must be in an idle state before Task Scheduler runs the task. | |
-| **RestartOnIdle** | Write | Boolean | Indicates that Task Scheduler restarts the task when the computer cycles into an idle condition more than once. | |
 | **DontStopOnIdleEnd** | Write | Boolean | Indicates that Task Scheduler does not terminate the task if the idle condition ends before the task is completed. | |
-| **ExecutionTimeLimit** | Write | String | Specifies the amount of time that Task Scheduler is allowed to complete the task. | |
-| **MultipleInstances** | Write | String | Specifies the policy that defines how Task Scheduler handles multiple instances of the task. | `IgnoreNew`, `Parallel`, `Queue`, `StopExisting` |
-| **Priority** | Write | UInt32 | Specifies the priority level of the task. Priority must be an integer from 0 (highest priority) to 10 (lowest priority). The default value is 7. Priority levels 7 and 8 are used for background tasks. Priority levels 4, 5, and 6 are used for interactive tasks. | |
-| **RestartCount** | Write | UInt32 | Specifies the number of times that Task Scheduler attempts to restart the task. | |
-| **RestartInterval** | Write | String | Specifies the amount of time that Task Scheduler attempts to restart the task. | |
-| **RunOnlyIfNetworkAvailable** | Write | Boolean | Indicates that Task Scheduler runs the task only when a network is available. Task Scheduler uses the NetworkID parameter and NetworkName parameter that you specify in this cmdlet to determine if the network is available. | |
-| **RunLevel** | Write | String | Specifies the level of user rights that Task Scheduler uses to run the tasks that are associated with the principal. Defaults to 'Limited'. | `Limited`, `Highest` |
-| **LogonType** | Write | String | Specifies the security logon method that Task Scheduler uses to run the tasks that are associated with the principal. | `Group`, `Interactive`, `InteractiveOrPassword`, `None`, `Password`, `S4U`, `ServiceAccount` |
+| **Enable** | Write | Boolean | True if the task should be enabled, false if it should be disabled. | |
+| **Ensure** | Write | String | Present if the task should exist, Absent if it should be removed. | `Present`, `Absent` |
 | **EventSubscription** | Write | String | Specifies the EventSubscription in XML. This can be easily generated using the Windows Eventlog Viewer. For the query schema please check: https://docs.microsoft.com/en-us/windows/desktop/WES/queryschema-schema. Can only be used in combination with ScheduleType OnEvent. | |
 | **EventValueQueries** | Write | MSFT_KeyValuePair[] | Specifies the EventValueQueries. Receives a hashtable where the key is a property value for an event and the value is an XPath event query. For more detailed syntax check: https://learn.microsoft.com/en-us/windows/win32/taskschd/eventtrigger-valuequeries. Can only be used in combination with ScheduleType OnEvent. | |
-| **Delay** | Write | String | Specifies a delay to the start of the trigger. The delay is a static delay before the task is executed. Can only be used in combination with ScheduleType AtLogon, AtStartup, OnEvent, AtCreation and OnSessionState. | |
+| **ExecuteAsCredential** | Write | PSCredential | The credential this task should execute as. If not specified defaults to running as the local system account. | |
+| **ExecuteAsGMSA** | Write | String | The gMSA (Group Managed Service Account) this task should execute as. Cannot be used in combination with ExecuteAsCredential or BuiltInAccount. | |
+| **ExecutionTimeLimit** | Write | String | Specifies the amount of time that Task Scheduler is allowed to complete the task. | |
+| **Hidden** | Write | Boolean | Indicates that the task is hidden in the Task Scheduler UI. | |
+| **IdleDuration** | Write | String | Specifies the amount of time that the computer must be in an idle state before Task Scheduler runs the task. | |
+| **IdleWaitTimeout** | Write | String | Specifies the amount of time that Task Scheduler waits for an idle condition to occur. | |
+| **LogonType** | Write | String | Specifies the security logon method that Task Scheduler uses to run the tasks that are associated with the principal. | `Group`, `Interactive`, `InteractiveOrPassword`, `None`, `Password`, `S4U`, `ServiceAccount` |
+| **MultipleInstances** | Write | String | Specifies the policy that defines how Task Scheduler handles multiple instances of the task. | `IgnoreNew`, `Parallel`, `Queue`, `StopExisting` |
+| **NetworkName** | Write | String | Specifies the name of a network profile that Task Scheduler uses to determine if the task can run. The Task Scheduler UI uses this setting for display purposes. Specify a network name if you specify the RunOnlyIfNetworkAvailable parameter. | |
+| **Priority** | Write | UInt32 | Specifies the priority level of the task. Priority must be an integer from 0 (highest priority) to 10 (lowest priority). The default value is 7. Priority levels 7 and 8 are used for background tasks. Priority levels 4, 5, and 6 are used for interactive tasks. | |
+| **RandomDelay** | Write | String | Specifies a random amount of time to delay the start time of the trigger. The delay time is a random time between the time the task triggers and the time that you specify in this setting. Can only be used in combination with ScheduleType Once, Daily and Weekly. | |
+| **RepeatInterval** | Write | String | How many units (minutes, hours, days) between each run of this task? | |
+| **RepetitionDuration** | Write | String | Specifies how long the repetition pattern repeats after the task starts. May be set to `Indefinitely` to specify an indefinite duration. | |
+| **RestartCount** | Write | UInt32 | Specifies the number of times that Task Scheduler attempts to restart the task. | |
+| **RestartInterval** | Write | String | Specifies the amount of time that Task Scheduler attempts to restart the task. | |
+| **RestartOnIdle** | Write | Boolean | Indicates that Task Scheduler restarts the task when the computer cycles into an idle condition more than once. | |
+| **RunLevel** | Write | String | Specifies the level of user rights that Task Scheduler uses to run the tasks that are associated with the principal. Defaults to 'Limited'. | `Limited`, `Highest` |
+| **RunOnlyIfIdle** | Write | Boolean | Indicates that Task Scheduler runs the task only when the computer is idle. | |
+| **RunOnlyIfNetworkAvailable** | Write | Boolean | Indicates that Task Scheduler runs the task only when a network is available. Task Scheduler uses the NetworkID parameter and NetworkName parameter that you specify in this cmdlet to determine if the network is available. | |
+| **ScheduleType** | Write | String | When should the task be executed. | `Once`, `Daily`, `Weekly`, `AtStartup`, `AtLogon`, `OnIdle`, `OnEvent`, `AtCreation`, `OnSessionState` |
+| **StartTime** | Write | String | The date and time of day this task should start at, or activate on, represented as a string for local conversion to DateTime format - defaults to 1st January 1980 at 12:00 AM. | |
+| **StartWhenAvailable** | Write | Boolean | Indicates that Task Scheduler can start the task at any time after its scheduled time has passed. | |
 | **StateChange** | Write | String | Specifies the kind of session state change that would trigger a task launch. Can only be used in combination with ScheduleType OnSessionState. | `OnConnectionFromLocalComputer`, `OnDisconnectFromLocalComputer`, `OnConnectionFromRemoteComputer`, `OnDisconnectFromRemoteComputer`, `OnWorkstationLock`, `OnWorkstationUnlock` |
+| **StopAtDurationEnd** | Write | Boolean | Indicates that Task Scheduler stops all running tasks at the end of the repetition duration. Defaults to $false. | |
+| **SynchronizeAcrossTimeZone** | Write | Boolean | Enable the scheduled task option to synchronize across time zones. This is enabled by including the timezone offset in the scheduled task trigger. Defaults to false which does not include the timezone offset. | |
+| **TaskPath** | Write | String | The path to the task - defaults to the root directory. | |
+| **TriggerExecutionTimeLimit** | Write | String | Specifies the amount of time for the trigger that Task Scheduler is allowed to complete the task. | |
+| **User** | Write | String | Specifies the identifier of a user that will trigger the task to start. Can only be used in combination with ScheduleType AtLogon and OnSessionState. | |
+| **WakeToRun** | Write | Boolean | Indicates that Task Scheduler wakes the computer before it runs the task. | |
+| **WeeksInterval** | Write | UInt32 | Specifies the interval between the weeks in the schedule. An interval of 1 produces a weekly schedule. An interval of 2 produces an every-other week schedule. Can only be used in combination with ScheduleType Weekly. | |
 
 ## Description
 
@@ -685,4 +683,6 @@ Configuration ScheduledTask_RunPowerShellTaskOnceAsUserWithHighestPriveleges_Con
     }
 }
 ```
+
+
 

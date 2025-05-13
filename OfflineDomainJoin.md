@@ -1,5 +1,3 @@
-# OfflineDomainJoin
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
@@ -35,4 +33,6 @@ Configuration OfflineDomainJoin_JoinDomainUsingODJBlob_Config
     }
 }
 ```
+
+
 
